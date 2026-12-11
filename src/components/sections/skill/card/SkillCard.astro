@@ -1,24 +1,16 @@
 ---
 interface Props {
   name: string;
-  iconHtml: string;
   keywords: string[];
   hidden?: boolean;
 }
 
-const { name, iconHtml, keywords, hidden = false } = Astro.props;
+const { name, keywords, hidden = false } = Astro.props;
 ---
 
 <div class="card skill-card" hidden={hidden}>
   <div class="card-content">
-    <div class="card-header skill-header">
-      <div class="skill-icon">
-        <div set:html={iconHtml} />
-      </div>
-      <div class="skill-info">
-        <h3>{name}</h3>
-      </div>
-    </div>
+    <h3 class="skill-name">{name}</h3>
     <div class="skill-keywords">
       {keywords.map((keyword) => <span class="keyword-tag">{keyword}</span>)}
     </div>
@@ -28,25 +20,12 @@ const { name, iconHtml, keywords, hidden = false } = Astro.props;
 <style>
   @import '@card/styles/cards.css';
 
-  .skill-header {
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 10px;
-  }
-
-  .skill-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 20px;
-    height: 20px;
-    flex-shrink: 0;
-    color: var(--text-muted);
-    font-size: 0.875rem;
-  }
-
-  .skill-info {
-    flex: 1;
+  .skill-name {
+    margin: 0 0 12px;
+    color: var(--text);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.35;
   }
 
   .skill-keywords {

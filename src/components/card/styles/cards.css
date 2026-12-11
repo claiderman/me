@@ -37,7 +37,7 @@ a.card:focus-visible,
 .company-card-content,
 .education-card-content,
 .project-card-content {
-  padding: 18px;
+  padding: 20px;
 }
 
 .card-header,

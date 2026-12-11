@@ -58,7 +58,7 @@
   justify-content: space-between;
   align-items: center;
   gap: 16px;
-  padding: 18px 24px 14px;
+  padding: 20px 24px 16px;
   background: var(--surface);
 }
 
@@ -241,7 +241,7 @@
   }
 
   .modal-header {
-    padding: 14px 16px 10px;
+    padding: 16px 16px 12px;
   }
 
   .modal-header h2 {
@@ -266,7 +266,7 @@
   }
 
   .modal-footer {
-    padding: 14px 16px 16px;
+    padding: 16px;
   }
 
   .scroll-to-top-btn {

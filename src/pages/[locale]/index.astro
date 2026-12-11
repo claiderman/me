@@ -71,9 +71,17 @@ const sections = [
 
 <style>
   main {
+    display: flex;
+    flex-direction: column;
+    gap: 3.5rem;
     padding: 4rem 2rem 6rem;
     margin: 0 auto;
     width: 100%;
+  }
+
+  /* El hero tiene dos bloques .section hermanos dentro de la misma sección. */
+  main :global(.section + .section) {
+    margin-top: 3.5rem;
   }
 
   section {
@@ -87,6 +95,16 @@ const sections = [
 
     section {
       scroll-margin-top: 1rem;
+    }
+  }
+
+  @media (width <= 700px) {
+    main {
+      gap: 2.5rem;
+    }
+
+    main :global(.section + .section) {
+      margin-top: 2.5rem;
     }
   }
 
