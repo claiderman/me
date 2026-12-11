@@ -19,291 +19,276 @@ const githubInfo = profiles.find(({ network }) => network === "GitHub");
 const githubUrl = githubInfo?.url;
 
 const printInfo = [email, phone, linkedUrl].filter(Boolean).join(" • ");
+
+// Social rows show the handle only: the network icon names the service and
+// the full URL still opens (and copies) from the link.
+const profileHandle = (url: string) =>
+  url.replace(/\/+$/, "").split("/").pop() || url;
+
+const mapsUrl = "https://www.google.com/maps?q=6.299806,-75.535111";
+
+interface ContactItem {
+  icon: string;
+  brand?: boolean;
+  href: string;
+  value: string;
+  copy: string;
+  title: string;
+  copyLabel: string;
+}
+
+const contactItems: ContactItem[] = [];
+
+if (email) {
+  contactItems.push({
+    icon: "fa-envelope",
+    href: `mailto:${email}`,
+    value: email,
+    copy: email,
+    title: `${t("contact.sendEmail")} ${email}`,
+    copyLabel: t("contact.copyEmail"),
+  });
+}
+
+if (phone) {
+  contactItems.push({
+    icon: "fa-phone",
+    href: `tel:${phone}`,
+    value: phone,
+    copy: phone,
+    title: `${t("contact.call")} ${phone}`,
+    copyLabel: t("contact.copyPhone"),
+  });
+}
+
+contactItems.push({
+  icon: "fa-map-marker-alt",
+  href: mapsUrl,
+  value: `${city}, ${department}, ${region}`,
+  copy: mapsUrl,
+  title: t("contact.location"),
+  copyLabel: t("contact.copyLocation"),
+});
+
+if (linkedUrl) {
+  contactItems.push({
+    icon: "fa-linkedin",
+    brand: true,
+    href: linkedUrl,
+    value: profileHandle(linkedUrl),
+    copy: linkedUrl,
+    title: `${t("contact.viewProfile")} ${t("contact.linkedin")}`,
+    copyLabel: t("contact.copyLinkedIn"),
+  });
+}
+
+if (githubUrl) {
+  contactItems.push({
+    icon: "fa-github",
+    brand: true,
+    href: githubUrl,
+    value: profileHandle(githubUrl),
+    copy: githubUrl,
+    title: `${t("contact.viewProfile")} ${t("contact.github")}`,
+    copyLabel: t("contact.copyGitHub"),
+  });
+}
 ---
 
 <Section>
-  <div class="container">
-    <div class="top-section">
-      <figure>
+  <div class="identity">
+    <figure class="portrait">
+      <img
+        src={image}
+        alt={name}
+        loading="lazy"
+        width={108}
+        height={144}
+        decoding="async"
+      />
+    </figure>
+    <div class="who">
+      <h1>{name}</h1>
+      <p class="role">
         <img
-          src={image}
-          alt={name}
+          src="/me/logo.svg"
+          alt=""
+          class="mark"
           loading="lazy"
-          width={128}
-          height={128}
+          width={20}
+          height={20}
           decoding="async"
         />
-      </figure>
-      <div class="name-section">
-        <div class="name-logo">
-          <h1>{name}</h1>
-          <img
-            src="/me/logo.svg"
-            alt=""
-            class="logo"
-            loading="lazy"
-            width={28}
-            height={28}
-            decoding="async"
-          />
-        </div>
-        <p class="role">{label}</p>
-      </div>
+        <span>{label}</span>
+      </p>
     </div>
-    <p class="print hero-print">{printInfo}</p>
   </div>
-</Section>
 
-<Section title={t('hero.contact')}>
-  <div class="contact-info" data-copy-label={t('common.copied')}>
+  <p class="print hero-print">{printInfo}</p>
+
+  <ul class="contact-info" data-copy-label={t("common.copied")}>
     {
-      email && (
-        <div class="contact-item">
+      contactItems.map((item) => (
+        <li class="contact-item">
           <a
-            href={`mailto:${email}`}
-            title={`${t('contact.sendEmail')} ${name} ${t('contact.email')} ${email}`}
+            href={item.href}
+            title={item.title}
             target="_blank"
             rel="noopener noreferrer"
-            class="icon-link"
+            class="contact-link"
           >
-            <i class="fas fa-envelope"></i>
+            <i
+              class={item.brand ? `fab ${item.icon}` : `fas ${item.icon}`}
+              aria-hidden="true"
+            />
+            <span class="contact-value">{item.value}</span>
           </a>
-          <div class="contact-value-container">
-            <a href={`mailto:${email}`} class="contact-value" target="_blank" rel="noopener noreferrer">
-              {email}
-            </a>
-            <button class="copy-button" type="button" onclick={`copyToClipboard('${email}')`} title={t('contact.copyEmail')} aria-label={t('contact.copyEmail')}>
-              <i class="fas fa-copy"></i>
-            </button>
-          </div>
-        </div>
-      )
-    }
-    {
-      phone && (
-        <div class="contact-item">
-          <a
-            href={`tel:${phone}`}
-            title={`${t('contact.call')} ${name} ${t('contact.phone')} ${phone}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="icon-link"
+          <button
+            class="copy-button"
+            type="button"
+            onclick={`copyToClipboard('${item.copy}')`}
+            title={item.copyLabel}
+            aria-label={item.copyLabel}
           >
-            <i class="fas fa-phone"></i>
-          </a>
-          <div class="contact-value-container">
-            <a href={`tel:${phone}`} class="contact-value" target="_blank" rel="noopener noreferrer">
-              {phone}
-            </a>
-            <button class="copy-button" type="button" onclick={`copyToClipboard('${phone}')`} title={t('contact.copyPhone')} aria-label={t('contact.copyPhone')}>
-              <i class="fas fa-copy"></i>
-            </button>
-          </div>
-        </div>
-      )
+            <i class="fas fa-copy" aria-hidden="true" />
+          </button>
+        </li>
+      ))
     }
-    <div class="contact-item">
-      <a
-        href="https://www.google.com/maps?q=6.299806,-75.535111"
-        target="_blank"
-        rel="noopener noreferrer"
-        title={t('contact.location')}
-        class="icon-link"
-      >
-        <i class="fas fa-map-marker-alt"></i>
-      </a>
-      <div class="contact-value-container">
-        <a href="https://www.google.com/maps?q=6.299806,-75.535111" class="contact-value" target="_blank" rel="noopener noreferrer">
-          {city}, {department}, {region}
-        </a>
-        <button class="copy-button" type="button" onclick={`copyToClipboard('https://www.google.com/maps?q=6.299806,-75.535111')`} title={t('contact.copyLocation')} aria-label={t('contact.copyLocation')}>
-          <i class="fas fa-copy"></i>
-        </button>
-      </div>
-    </div>
-    {
-      linkedUrl && (
-        <div class="contact-item">
-          <a
-            href={linkedUrl}
-            title={`${t('contact.viewProfile')} ${name} ${t('contact.linkedin')}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="icon-link"
-          >
-            <i class="fab fa-linkedin"></i>
-          </a>
-          <div class="contact-value-container">
-            <a href={linkedUrl} class="contact-value" target="_blank" rel="noopener noreferrer">
-              {linkedUrl}
-            </a>
-            <button class="copy-button" type="button" onclick={`copyToClipboard('${linkedUrl}')`} title={t('contact.copyLinkedIn')} aria-label={t('contact.copyLinkedIn')}>
-              <i class="fas fa-copy"></i>
-            </button>
-          </div>
-        </div>
-      )
-    }
-    {
-      githubUrl && (
-        <div class="contact-item">
-          <a
-            href={githubUrl}
-            title={`${t('contact.viewProfile')} ${name} ${t('contact.github')}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="icon-link"
-          >
-            <i class="fab fa-github"></i>
-          </a>
-          <div class="contact-value-container">
-            <a href={githubUrl} class="contact-value" target="_blank" rel="noopener noreferrer">
-              {githubUrl}
-            </a>
-            <button class="copy-button" type="button" onclick={`copyToClipboard('${githubUrl}')`} title={t('contact.copyGitHub')} aria-label={t('contact.copyGitHub')}>
-              <i class="fas fa-copy"></i>
-            </button>
-          </div>
-        </div>
-      )
-    }
-  </div>
+  </ul>
 </Section>
 
 <style>
-  .container {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-
-  .top-section {
+  .identity {
     display: flex;
     align-items: center;
-    gap: 24px;
+    gap: 28px;
   }
 
-  .name-section {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    min-width: 0;
+  .portrait {
+    flex-shrink: 0;
   }
 
-  .name-logo {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-
-  h1 {
-    margin: 0;
-    overflow-wrap: anywhere;
-  }
-
-  .role {
-    color: var(--text-secondary);
-    font-size: 1rem;
-    line-height: 1.4;
-    text-wrap: balance;
-  }
-
-  figure img {
-    aspect-ratio: 1 / 1;
+  .portrait img {
+    display: block;
+    width: 108px;
+    height: 144px;
+    max-width: none;
     object-fit: cover;
-    width: 128px;
-    height: 128px;
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius-md);
     border: 1px solid var(--border);
     image-rendering: auto;
     -webkit-backface-visibility: hidden;
   }
 
-  .logo {
-    width: 28px;
-    height: 28px;
+  .who {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+    font-weight: 600;
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+
+  .role {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-secondary);
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+
+  .mark {
+    width: 20px;
+    height: 20px;
     flex-shrink: 0;
-    opacity: 0.75;
+    opacity: 0.85;
   }
 
   .hero-print {
     margin-top: 8px;
     color: var(--text-muted);
     font-family: var(--font-mono);
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
   }
 
   .contact-info {
     display: flex;
     flex-direction: column;
+    margin-top: 24px;
     border-top: 1px solid var(--border);
   }
 
   .contact-item {
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding: 10px 0;
+    gap: 8px;
+    min-height: 44px;
     border-bottom: 1px solid var(--border);
   }
 
-  .icon-link {
-    display: inline-flex;
+  .contact-link {
+    display: flex;
     align-items: center;
-    justify-content: center;
-    width: 20px;
-    height: 24px;
-    flex-shrink: 0;
-    color: var(--text-muted);
-    font-size: 0.8125rem;
+    gap: 12px;
+    flex-grow: 1;
+    min-width: 0;
+    padding: 10px 0;
+    color: var(--text-secondary);
     text-decoration: none;
     transition: color var(--dur) var(--ease);
   }
 
-  .icon-link:hover,
-  .icon-link:focus-visible {
+  .contact-link:hover,
+  .contact-link:focus-visible {
     color: var(--text);
     text-decoration: none;
   }
 
-  .contact-value-container {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-grow: 1;
-    min-width: 0;
+  .contact-link i {
+    width: 20px;
+    flex-shrink: 0;
+    color: var(--text-muted);
+    font-size: 1rem;
+    line-height: 1;
+    text-align: center;
+    transition: color var(--dur) var(--ease);
+  }
+
+  .contact-link:hover i,
+  .contact-link:focus-visible i {
+    color: var(--text);
   }
 
   .contact-value {
-    color: var(--text-secondary);
     font-family: var(--font-mono);
-    font-size: 0.8125rem;
+    font-size: 0.875rem;
     line-height: 1.5;
-    padding: 2px 0;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    flex-grow: 1;
-    transition: color var(--dur) var(--ease);
-  }
-
-  .contact-value:hover,
-  .contact-value:focus-visible {
-    color: var(--text);
   }
 
   .copy-button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    display: grid;
+    place-items: center;
     width: 28px;
     height: 28px;
     flex-shrink: 0;
     padding: 0;
     color: var(--text-muted);
-    font-size: 0.75rem;
+    font-size: 1rem;
     border-radius: var(--radius-sm);
-    opacity: 0;
+    opacity: 0.55;
     transition:
       opacity var(--dur) var(--ease),
       color var(--dur) var(--ease),
@@ -320,33 +305,24 @@ const printInfo = [email, phone, linkedUrl].filter(Boolean).join(" • ");
     background: var(--surface-2);
   }
 
-  /* Sin hover (táctil): el botón de copiar siempre visible. */
-  @media (hover: none) {
-    .copy-button {
-      opacity: 0.7;
-    }
-  }
-
   @media (width <= 700px) {
-    .top-section {
+    .identity {
       flex-direction: column;
       align-items: flex-start;
-      text-align: left;
-      gap: 16px;
+      gap: 20px;
     }
 
-    figure img {
+    .portrait img {
       width: 96px;
-      height: 96px;
-      border-radius: var(--radius-md);
+      height: 128px;
+    }
+
+    .contact-info {
+      margin-top: 20px;
     }
 
     .contact-value {
-      font-size: 0.75rem;
-    }
-
-    .copy-button {
-      opacity: 0.7;
+      font-size: 0.8125rem;
     }
   }
 </style>

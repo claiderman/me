@@ -54,12 +54,23 @@ export function initAccordionsInContainer(container) {
       newHeader.setAttribute("aria-expanded", String(!isExpanded));
       content.setAttribute("aria-hidden", String(isExpanded));
 
-      // Ajustar altura máxima para animación
+      // Ajustar altura máxima para animación: se mide el contenido real y, al
+      // terminar, la altura vuelve a "none" para que no se recorte si cambia
+      // el ancho de la ventana.
       if (!isExpanded) {
-        // Expandir el contenido
         content.style.maxHeight = `${content.scrollHeight}px`;
+        const settle = (event: TransitionEvent) => {
+          if (event.propertyName !== "max-height") return;
+          content.style.maxHeight = "none";
+          content.removeEventListener("transitionend", settle);
+        };
+        content.addEventListener("transitionend", settle);
       } else {
-        // Contraer el contenido
+        if (content.style.maxHeight === "none") {
+          content.style.maxHeight = `${content.scrollHeight}px`;
+          // Forzar un reflow para que la transición tenga un punto de partida.
+          void content.offsetHeight;
+        }
         content.style.maxHeight = "0px";
       }
 

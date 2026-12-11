@@ -30,7 +30,7 @@ const sectionLinks = [
   <div class="footer-inner">
     <div class="footer-brand">
       <a class="footer-logo" href={homeUrl} aria-label={`${name} - ${t("navigation.home")}`}>
-        <span aria-hidden="true">&lt;/&gt;</span>
+        <img src="/me/logo.svg" alt="" width={20} height={20} loading="lazy" decoding="async" />
       </a>
       <div>
         <p class="footer-name">{name}</p>
@@ -103,27 +103,27 @@ const sectionLinks = [
     width: 32px;
     height: 32px;
     flex-shrink: 0;
-    border: 1px solid var(--border-strong);
     border-radius: var(--radius-sm);
     color: var(--text);
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
     text-decoration: none;
-    transition:
-      color var(--dur) var(--ease),
-      border-color var(--dur) var(--ease);
+    transition: opacity var(--dur) var(--ease);
+  }
+
+  .footer-logo img {
+    width: 20px;
+    height: 20px;
+    opacity: 0.85;
   }
 
   .footer-logo:hover {
-    color: var(--accent-ink);
-    border-color: var(--accent-ink);
     text-decoration: none;
+    opacity: 1;
   }
 
   .footer-name {
     color: var(--text);
     font-size: 0.9375rem;
-    font-weight: 600;
+    font-weight: 500;
     line-height: 1.4;
   }
 
@@ -147,7 +147,7 @@ const sectionLinks = [
     margin-bottom: 4px;
     color: var(--text-muted);
     font-family: var(--font-mono);
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     font-weight: 400;
     letter-spacing: 0;
   }
@@ -171,9 +171,9 @@ const sectionLinks = [
   }
 
   .footer-contact a i {
-    width: 16px;
+    width: 20px;
     color: var(--text-muted);
-    font-size: 0.75rem;
+    font-size: 1rem;
     text-align: center;
   }
 
@@ -187,7 +187,7 @@ const sectionLinks = [
     border-top: 1px solid var(--border);
     color: var(--text-muted);
     font-family: var(--font-mono);
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     line-height: 1.6;
   }
 
@@ -230,6 +230,13 @@ const sectionLinks = [
 
     .footer-built-with {
       text-align: left;
+    }
+  }
+
+  /* La barra inferior fija no debe tapar la última línea del pie. */
+  @media (max-width: 1239px) {
+    .site-footer {
+      padding-bottom: calc(92px + env(safe-area-inset-bottom));
     }
   }
 </style>

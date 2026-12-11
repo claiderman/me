@@ -116,7 +116,7 @@ const accents = ["#b22222", "#b45309", "#15803d", "#1d4ed8", "#7c3aed"];
     border-radius: 50%;
     background: transparent;
     color: var(--text-muted);
-    font-size: 0.875rem;
+    font-size: 1rem;
     line-height: 1;
     transition:
       color var(--dur) var(--ease),
@@ -138,7 +138,7 @@ const accents = ["#b22222", "#b45309", "#15803d", "#1d4ed8", "#7c3aed"];
 
   .lang-code {
     font-family: var(--font-mono);
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     letter-spacing: 0;
   }
 
@@ -228,14 +228,17 @@ const accents = ["#b22222", "#b45309", "#15803d", "#1d4ed8", "#7c3aed"];
     background: var(--surface-2);
   }
 
+  /* En pantallas angostas el riel sube arriba a la derecha: los controles
+     fijos no deben tapar el contenido del primer pantallazo. */
   @media (max-width: 1239px) {
     .floating-buttons {
-      top: auto;
+      top: 12px;
       right: 12px;
-      bottom: calc(76px + env(safe-area-inset-bottom));
+      bottom: auto;
+      transform: none;
       flex-direction: row;
       gap: 0;
-      padding: 4px;
+      padding: 3px;
     }
 
     .ctrl {
@@ -246,6 +249,16 @@ const accents = ["#b22222", "#b45309", "#15803d", "#1d4ed8", "#7c3aed"];
     .color-option {
       width: 22px;
       height: 22px;
+    }
+
+    .panel {
+      top: calc(100% + 8px);
+      right: 0;
+      transform: translateY(-4px);
+    }
+
+    .panel.show {
+      transform: translateY(0);
     }
   }
 </style>

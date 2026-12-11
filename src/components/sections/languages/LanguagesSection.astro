@@ -16,56 +16,52 @@ const { languages } = cvData;
 
 <Section>
   <Accordion title={t('sections.languages')}>
-    <div class="cards-grid languages-grid">
+    <ul class="language-list">
       {
         languages.map(({ language, fluency }) => (
-          <div class="card language-card">
-            <div class="card-content">
-              <div class="language-content">
-                <h3 class="language-name">{language}</h3>
-                <p class="language-level">{fluency}</p>
-              </div>
-            </div>
-          </div>
+          <li class="language-item">
+            <span class="language-name">{language}</span>
+            <span class="language-level">{fluency}</span>
+          </li>
         ))
       }
-    </div>
+    </ul>
   </Accordion>
 </Section>
 
 <style>
-  @import '@card/styles/cards.css';
-
-  .languages-grid {
-    gap: 12px;
-    padding: 0;
+  .language-list {
+    display: flex;
+    flex-direction: column;
+    border-bottom: 1px solid var(--border);
   }
 
-  .language-content {
+  .language-item {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
-    gap: 12px;
+    gap: 16px;
+    min-height: 44px;
+    padding: 10px 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .language-item:first-child {
+    border-top: 0;
   }
 
   .language-name {
-    margin: 0;
     color: var(--text);
     font-size: 0.9375rem;
-    font-weight: 600;
+    font-weight: 500;
+    line-height: 1.4;
   }
 
   .language-level {
-    margin: 0;
     color: var(--text-muted);
     font-family: var(--font-mono);
     font-size: 0.75rem;
-  }
-
-  @media (max-width: 480px) {
-    .language-content {
-      flex-direction: column;
-      gap: 2px;
-    }
+    line-height: 1.4;
+    text-align: right;
   }
 </style>
