@@ -30,38 +30,34 @@ const { languages } = cvData;
 </Section>
 
 <style>
+  /* Dos idiomas: dos celdas pareadas, no dos filas estiradas de extremo a
+     extremo con 500px de aire en medio. */
   .language-list {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0 32px;
     border-bottom: 1px solid var(--border);
   }
 
   .language-item {
     display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 16px;
-    min-height: 44px;
-    padding: 10px 0;
+    flex-direction: column;
+    gap: 4px;
+    padding: 16px 0 18px;
     border-top: 1px solid var(--border);
-  }
-
-  .language-item:first-child {
-    border-top: 0;
   }
 
   .language-name {
     color: var(--text);
-    font-size: 0.9375rem;
+    font-size: 1rem;
     font-weight: 500;
-    line-height: 1.4;
+    line-height: 1.35;
   }
 
   .language-level {
     color: var(--text-muted);
     font-family: var(--font-mono);
     font-size: 0.75rem;
-    line-height: 1.4;
-    text-align: right;
+    line-height: 1.5;
   }
 </style>
