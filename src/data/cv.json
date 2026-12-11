@@ -31,6 +31,19 @@
   },
   "work": [
     {
+      "name": "Freelance",
+      "position": "Desarrollador Frontend",
+      "url": "",
+      "startDate": "2026-11-01",
+      "endDate": null,
+      "summary": "Desarrollo independiente de landing pages para negocios locales en Medellín, cubriendo el frontend y el despliegue en producción. Trabajo directo con el cliente para definir la estructura, el contenido y los objetivos de conversión de cada sitio.",
+      "highlights": [
+        "Construyó landing pages con Astro y Tailwind CSS para clientes como Chatarrería El Rodante y El Café de la Ma",
+        "Implementó catálogos de productos, galerías, preguntas frecuentes y flujos de contacto y cotización por WhatsApp",
+        "Configuró SEO local, analítica web (Google Analytics 4 y Google Tag Manager) y despliegue con dominio propio en Vercel"
+      ]
+    },
+    {
       "name": "Polygonus",
       "position": "Desarrollador Backend",
       "url": "https://www.polygon.us/",
@@ -321,6 +334,42 @@
     }
   ],
   "projects": [
+    {
+      "name": "Chatarrería El Rodante — Landing page",
+      "client": "Chatarrería El Rodante",
+      "company": "Freelance",
+      "startYear": "2026",
+      "endYear": "2026",
+      "description": "Landing page para una chatarrería de Medellín: catálogo de los metales que compran, galería, reseñas de Google Maps, preguntas frecuentes y cotización por WhatsApp. Frontend responsive con foco en SEO local, accesibilidad y rendimiento, desplegado en Vercel con dominio propio.",
+      "highlights": [
+        "Astro",
+        "Tailwind CSS",
+        "SEO local",
+        "WhatsApp",
+        "Google Analytics 4",
+        "Vercel"
+      ],
+      "url": "https://chatarreriaelrodante.com/",
+      "icon": "recycle"
+    },
+    {
+      "name": "El Café de la Ma — Landing page",
+      "client": "El Café de la Ma",
+      "company": "Freelance",
+      "startYear": "2026",
+      "endYear": "2026",
+      "description": "Landing page para un puesto móvil de antojitos y tinto en Medellín: menú destacado, galería, ubicación, horario y contacto directo por WhatsApp. Frontend responsive con Astro y Tailwind CSS, publicado en Vercel con dominio propio.",
+      "highlights": [
+        "Astro",
+        "Tailwind CSS",
+        "SEO local",
+        "WhatsApp",
+        "Google Tag Manager",
+        "Vercel"
+      ],
+      "url": "https://elcafedelama.com/",
+      "icon": "mug-hot"
+    },
     {
       "name": "Plataforma educativa",
       "client": "Academy",
