@@ -4,10 +4,26 @@ import Modal from "../../../modal/Modal.astro";
 interface Props {
   title?: string;
   closeLabel?: string;
+  prevLabel?: string;
+  nextLabel?: string;
+  backToTopLabel?: string;
 }
 
-const { title = "Experiencia Laboral", closeLabel = "Cerrar" } = Astro.props;
+const {
+  title = "Experiencia Laboral",
+  closeLabel = "Cerrar",
+  prevLabel,
+  nextLabel,
+  backToTopLabel,
+} = Astro.props;
 ---
-<Modal id="experience-modal" title={title} closeLabel={closeLabel}>
+<Modal
+  id="experience-modal"
+  title={title}
+  closeLabel={closeLabel}
+  prevLabel={prevLabel}
+  nextLabel={nextLabel}
+  backToTopLabel={backToTopLabel}
+>
   <!-- El contenido del modal será populado dinámicamente con JavaScript -->
 </Modal>

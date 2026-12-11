@@ -1,89 +1,47 @@
 ---
 interface Props {
   name: string;
-  iconHtml: string;
   keywords: string[];
-  skillIcons: Record<string, string>;
   hidden?: boolean;
 }
 
-const { name, iconHtml, keywords, skillIcons, hidden = false } = Astro.props;
+const { name, keywords, hidden = false } = Astro.props;
 ---
 
 <div class="card skill-card" hidden={hidden}>
   <div class="card-content">
-    <div class="card-header skill-header">
-      <div class="skill-icon">
-        <div set:html={iconHtml} />
-      </div>
-      <div class="skill-info">
-        <h3>{name}</h3>
-      </div>
-    </div>
+    <h3 class="skill-name">{name}</h3>
     <div class="skill-keywords">
-      {keywords.map(keyword => {
-        const keywordIcon = skillIcons[keyword] || `<i class="fas fa-circle"></i>`;
-        return (
-          <span class="keyword-tag">
-            <span class="keyword-icon" set:html={keywordIcon} />
-            <span class="keyword-text">{keyword}</span>
-          </span>
-        )
-      })}
+      {keywords.map((keyword) => <span class="keyword-tag">{keyword}</span>)}
     </div>
   </div>
 </div>
 
 <style>
   @import '@card/styles/cards.css';
-  
-  .skill-icon {
-    width: 24px;
-    height: 24px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--secondary);
+
+  .skill-name {
+    margin: 0 0 12px;
+    color: var(--text);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.35;
   }
-  
-  .skill-info {
-    flex: 1;
-  }
-  
+
   .skill-keywords {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 0.75rem;
+    gap: 6px;
   }
-  
+
   .keyword-tag {
-    background: var(--background);
-    color: var(--secondary);
-    padding: 4px 8px;
+    display: inline-block;
+    padding: 2px 6px;
+    border: 1px solid var(--border);
     border-radius: 4px;
-    font-size: 0.75rem;
-    transition: all 0.2s ease;
-    display: flex;
-    align-items: center;
-    gap: 5px;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    line-height: 1.5;
   }
-  
-  .keyword-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 0.85rem;
-    color: var(--secondary);
-    min-width: 14px;
-  }
-  
-  .keyword-text {
-    flex: 1;
-  }
-  
-  .keyword-tag:hover {
-    background: var(--bg-hover);
-    transform: translateY(-1px);
-  }
-</style> 
+</style>

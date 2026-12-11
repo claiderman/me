@@ -3,7 +3,6 @@ interface Props {
   startYear: string | number;
   endYear?: string | number;
   class?: string;
-  showIcon?: boolean;
   variant?: "primary" | "secondary" | "outline";
   presentLabel?: string;
 }
@@ -12,13 +11,13 @@ const {
   startYear,
   endYear,
   class: className = "",
-  showIcon = true,
   variant = "primary",
   presentLabel = "Actual",
 } = Astro.props;
 
 const displayEndYear = endYear || presentLabel;
 const sameYear = startYear === endYear && endYear !== undefined;
+const isCurrent = !endYear || String(endYear) === presentLabel;
 
 const getVariantClass = () => {
   switch (variant) {
@@ -32,9 +31,8 @@ const getVariantClass = () => {
 };
 ---
 
-<div class={`year-badge-compact ${getVariantClass()} ${className}`}>
-  {showIcon && <i class="fas fa-calendar-alt"></i>}
-  <time>
-    {sameYear ? startYear : `${startYear} - ${displayEndYear}`}
-  </time>
+<div
+  class={`year-badge-compact ${getVariantClass()} ${isCurrent ? "is-current" : ""} ${className}`}
+>
+  <time>{sameYear ? startYear : `${startYear} – ${displayEndYear}`}</time>
 </div>

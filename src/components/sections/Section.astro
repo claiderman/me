@@ -6,39 +6,21 @@ interface Props {
 const { title } = Astro.props;
 ---
 
-<section>
-  {title && <h2 set:html={title}>{title}</h2>}
+<div class="section">
+  {title && <h2>{title}</h2>}
   <slot />
-</section>
+</div>
 
 <style>
-  section {
-    max-width: 700px;
-    margin: 0 auto 48px;
+  .section {
+    max-width: var(--content);
+    margin: 0 auto;
   }
 
   h2 {
-    margin-bottom: 8px;
-    font-weight: 700;
-    line-height: 1.5;
-    font-size: 1.5rem;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-
-  h2 i {
-    color: var(--primary);
-  }
-
-  @media (width <= 700px) {
-    section {
-      margin-bottom: 38px;
-    }
-  }
-
-  .section {
-    position: relative;
-    margin-bottom: 2rem;
+    margin-bottom: 16px;
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.3;
   }
 </style>

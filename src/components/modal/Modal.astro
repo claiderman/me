@@ -4,26 +4,37 @@ interface Props {
   title: string;
   subtitle?: string;
   closeLabel?: string;
+  prevLabel?: string;
+  nextLabel?: string;
+  backToTopLabel?: string;
 }
 
-const { id, title, subtitle, closeLabel = "Cerrar" } = Astro.props;
+const {
+  id,
+  title,
+  subtitle,
+  closeLabel = "Cerrar",
+  prevLabel = "Empresa anterior",
+  nextLabel = "Empresa siguiente",
+  backToTopLabel = "Volver al inicio del modal",
+} = Astro.props;
 ---
 
-<div id={id} class="modal" role="dialog" aria-modal="true">
+<div id={id} class="modal" role="dialog" aria-modal="true" aria-label={title}>
   <div class="modal-content">
     <div class="modal-header">
       <div class="left-controls">
-        <button class="nav-arrow prev-modal" aria-label="Anterior modal">
-          <i class="fas fa-chevron-left"></i>
+        <button class="nav-arrow prev-modal" type="button" aria-label={prevLabel}>
+          <i class="fas fa-chevron-left" aria-hidden="true"></i>
         </button>
       </div>
       <h2>{title}</h2>
       <div class="right-controls">
-        <button class="nav-arrow next-modal" aria-label="Siguiente modal">
-          <i class="fas fa-chevron-right"></i>
+        <button class="nav-arrow next-modal" type="button" aria-label={nextLabel}>
+          <i class="fas fa-chevron-right" aria-hidden="true"></i>
         </button>
-        <button class="close-modal" aria-label="Cerrar modal">
-          <i class="fas fa-times"></i>
+        <button class="close-modal" type="button" aria-label={closeLabel}>
+          <i class="fas fa-times" aria-hidden="true"></i>
         </button>
       </div>
     </div>
@@ -32,14 +43,14 @@ const { id, title, subtitle, closeLabel = "Cerrar" } = Astro.props;
       <slot />
     </div>
     <div class="modal-footer">
-      <button class="close-modal-button">
+      <button class="close-modal-button" type="button">
         {closeLabel}
       </button>
     </div>
-    
+
     <!-- Botón para volver arriba -->
-    <button class="scroll-to-top-btn" aria-label="Volver al inicio del modal">
-      <i class="fas fa-arrow-up"></i>
+    <button class="scroll-to-top-btn" type="button" aria-label={backToTopLabel}>
+      <i class="fas fa-arrow-up" aria-hidden="true"></i>
     </button>
   </div>
 </div>

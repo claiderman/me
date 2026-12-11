@@ -8,35 +8,38 @@ interface Props {
 const { t } = Astro.props;
 ---
 
-<button id="scrollToTop" class="scroll-to-top" aria-label={t('aria.scrollToTop')}>
-  <i class="fas fa-arrow-up"></i>
+<button id="scrollToTop" class="scroll-to-top" type="button" aria-label={t('aria.scrollToTop')}>
+  <i class="fas fa-arrow-up" aria-hidden="true"></i>
 </button>
 
 <style>
   .scroll-to-top {
     position: fixed;
-    bottom: 2rem;
-    right: 2rem;
-    background: var(--card-bg);
+    bottom: 20px;
+    right: 20px;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 50%;
-    width: 40px;
-    height: 40px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
+    color: var(--text-muted);
+    font-size: 0.8125rem;
     opacity: 0;
     visibility: hidden;
-    transition: all 0.3s ease;
-    color: #64748b;
     z-index: 101;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition:
+      opacity var(--dur) var(--ease),
+      visibility var(--dur) var(--ease),
+      color var(--dur) var(--ease),
+      border-color var(--dur) var(--ease);
   }
 
   .scroll-to-top:hover {
-    transform: translateY(-3px);
-    border-color: var(--primary);
+    color: var(--text);
+    border-color: var(--border-strong);
   }
 
   .scroll-to-top.visible {
@@ -44,32 +47,37 @@ const { t } = Astro.props;
     visibility: visible;
   }
 
-  @media (max-width: 768px) {
+  /* En mobile la barra inferior ya lleva a Inicio. */
+  @media (max-width: 1239px) {
     .scroll-to-top {
-      bottom: calc(2rem + 80px);
-      right: 1rem;
-      width: 36px;
-      height: 36px;
+      display: none;
     }
   }
 </style>
 
 <script>
-  const scrollToTop = document.getElementById('scrollToTop');
-  const scrollThreshold = 300; // Appears after 300px of scroll
+  function initScrollToTop() {
+    const button = document.getElementById("scrollToTop");
+    if (!button || button.dataset.init === "1") return;
+    button.dataset.init = "1";
 
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > scrollThreshold) {
-      scrollToTop?.classList.add('visible');
-    } else {
-      scrollToTop?.classList.remove('visible');
-    }
-  });
+    const threshold = 300;
+    const update = () => {
+      button.classList.toggle("visible", window.scrollY > threshold);
+    };
 
-  scrollToTop?.addEventListener('click', () => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
+    window.addEventListener("scroll", update, { passive: true });
+    update();
+
+    button.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
     });
-  });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initScrollToTop, { once: true });
+  } else {
+    initScrollToTop();
+  }
+  document.addEventListener("astro:page-load", initScrollToTop);
 </script>

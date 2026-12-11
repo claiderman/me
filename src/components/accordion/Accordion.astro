@@ -1,36 +1,53 @@
 ---
 interface Props {
   title: string;
-  icon?: string;
   initiallyExpanded?: boolean;
   class?: string;
 }
 
-const {
-  title,
-  icon,
-  initiallyExpanded = true,
-  class: className = "",
-} = Astro.props;
+const { title, initiallyExpanded = true, class: className = "" } = Astro.props;
+
+const slug = title
+  .toLowerCase()
+  .normalize("NFD")
+  .replace(/[\u0300-\u036f]/g, "")
+  .replace(/[^a-z0-9]+/g, "-")
+  .replace(/^-|-$/g, "");
+const buttonId = `accordion-button-${slug}`;
+const panelId = `accordion-panel-${slug}`;
 ---
 
 <div class={`accordion-container ${className}`}>
-  <button
-    class="accordion-header"
-    aria-expanded={initiallyExpanded ? "true" : "false"}
-  >
-    <h2>
-      {icon && <i class={icon}></i>}
-      {title}
-    </h2>
-    <span class={`accordion-icon ${initiallyExpanded ? 'rotated' : ''}`}>▼</span>
-  </button>
+  <h2 class="accordion-heading">
+    <button
+      class="accordion-header"
+      id={buttonId}
+      type="button"
+      aria-expanded={initiallyExpanded ? "true" : "false"}
+      aria-controls={panelId}
+    >
+      <span class="accordion-title">{title}</span>
+      <svg
+        class={`accordion-icon ${initiallyExpanded ? "rotated" : ""}`}
+        viewBox="0 0 16 16"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+    </button>
+  </h2>
 
   <div
     class="accordion-content"
+    id={panelId}
+    role="region"
+    aria-labelledby={buttonId}
     aria-hidden={initiallyExpanded ? "false" : "true"}
     style={initiallyExpanded ? "max-height: none" : ""}
   >
-    <slot />
+    <div class="accordion-body">
+      <slot />
+    </div>
   </div>
-</div> 
+</div>

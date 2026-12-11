@@ -40,7 +40,6 @@ const degreeText = area.toLowerCase().startsWith(studyType.toLowerCase())
       <CompactYearBadge
         startYear={startYear}
         endYear={endYear}
-        showIcon={true}
         presentLabel={presentLabel}
       />
     </div>
@@ -53,9 +52,7 @@ const degreeText = area.toLowerCase().startsWith(studyType.toLowerCase())
       {!isLanguage && degreeText}
     </p>
     {isLanguage && score && (
-      <p class="language-score">
-        <i class="fas fa-language"></i> {score}
-      </p>
+      <p class="language-score">{score}</p>
     )}
     <div class="card-indicator education-indicator">
       <i class="fas fa-external-link-alt"></i>
@@ -68,22 +65,24 @@ const degreeText = area.toLowerCase().startsWith(studyType.toLowerCase())
   @import '@card/styles/cards.css';
 
   .education-degree {
-    margin: 0 0 0.5rem 0;
-    color: var(--secondary);
-    font-size: 0.85rem;
+    margin: 0 0 8px;
+    color: var(--text-secondary);
+    font-size: 0.8125rem;
+    line-height: 1.55;
   }
 
   .language-level {
+    color: var(--text);
     font-weight: 500;
-    color: var(--primary);
   }
 
   .language-score {
-    margin: 0 0 0.5rem 0;
-    color: var(--secondary);
-    font-size: 0.8rem;
     display: flex;
     align-items: center;
-    gap: 0.3rem;
+    gap: 6px;
+    margin: 0 0 8px;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
   }
 </style> 
