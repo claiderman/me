@@ -3,6 +3,7 @@ import { Accordion } from "@accordion/index";
 import Section from "@sections/Section.astro";
 import type { I18nTFunction } from "@types";
 import getCVData from "@utils/cv";
+import { yearOf } from "@utils/dates";
 import EducationCard from "./card/EducationCard.astro";
 
 interface Props {
@@ -25,9 +26,11 @@ const inLabel = isEnglish ? "in" : "en";
       {
         education.map(
           ({ institution, area, studyType, startDate, endDate, url, score }) => {
-            const startYear = new Date(startDate).getFullYear();
+            const startYear = yearOf(startDate);
+            // Sin fecha de fin, el estado real está en `score` ("Aplazado"),
+            // no en "Actual": un pregrado pausado no está en curso.
             const endYear =
-              endDate != null ? new Date(endDate).getFullYear() : presentLabel;
+              endDate != null ? yearOf(endDate) : score || presentLabel;
 
             return (
               <EducationCard

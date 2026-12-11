@@ -1,7 +1,6 @@
 /* Quiet cards: hairline, raised surface, no shadow, no lift. */
 
 .card,
-.company-card,
 .education-card,
 .project-card {
   background: var(--surface);
@@ -14,19 +13,8 @@
   position: relative;
 }
 
-.company-card {
-  width: 100%;
-  padding: 0;
-  font: inherit;
-  color: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-
 a.card:hover,
 a.card:focus-visible,
-.company-card:hover,
-.company-card:focus-visible,
 .project-card:hover {
   border-color: var(--border-strong);
   background: var(--surface-2);
@@ -34,14 +22,12 @@ a.card:focus-visible,
 }
 
 .card-content,
-.company-card-content,
 .education-card-content,
 .project-card-content {
   padding: 20px;
 }
 
 .card-header,
-.company-header,
 .education-header,
 .project-header {
   display: flex;
@@ -52,13 +38,12 @@ a.card:focus-visible,
 }
 
 .card h3,
-.company-card h3,
 .education-card h3,
 .project-card h3 {
   margin: 0;
   color: var(--text);
   font-size: 0.9375rem;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.35;
 }
 
@@ -70,7 +55,6 @@ a.card:focus-visible,
 }
 
 .card-indicator,
-.company-indicator,
 .education-indicator,
 .project-indicator {
   display: flex;
@@ -84,22 +68,19 @@ a.card:focus-visible,
 }
 
 .card-indicator i,
-.company-indicator i,
 .education-indicator i,
 .project-indicator i {
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
 }
 
 a.card:hover .card-indicator,
-.company-card:hover .company-indicator,
 a.card:hover .education-indicator,
 .project-card:hover .project-indicator {
   color: var(--accent-ink);
 }
 
 /* Grids */
-.cards-grid,
-.companies-grid {
+.cards-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
   gap: 12px;
@@ -170,20 +151,17 @@ a.card {
 }
 
 @media (max-width: 768px) {
-  .cards-grid,
-  .companies-grid {
+  .cards-grid {
     grid-template-columns: 1fr;
   }
 
   .card-content,
-  .company-card-content,
   .education-card-content,
   .project-card-content {
     padding: 16px;
   }
 
   .card-header,
-  .company-header,
   .education-header,
   .project-header {
     flex-direction: row;

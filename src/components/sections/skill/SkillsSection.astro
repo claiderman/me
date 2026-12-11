@@ -177,18 +177,18 @@ const initialPageCount = Math.max(1, Math.ceil(skills.length / pageSize));
   .skills-category-filters {
     display: flex;
     flex-wrap: wrap;
-    gap: 2px 16px;
+    gap: 4px 16px;
   }
 
   .skill-filter {
-    padding: 2px 0;
+    padding: 4px 0;
     border: 0;
     border-bottom: 1px solid transparent;
     border-radius: 0;
     background: transparent;
     color: var(--text-muted);
     font-family: var(--font-mono);
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     line-height: 1.5;
     transition:
       color var(--dur) var(--ease),
@@ -205,33 +205,37 @@ const initialPageCount = Math.max(1, Math.ceil(skills.length / pageSize));
     border-bottom-color: var(--accent);
   }
 
-  .skill-page-button {
-    padding: 3px 8px;
+  /* Los botones de página los crea el script, así que no llevan el scope de
+     Astro: sus estilos tienen que ser globales o no se aplican. */
+  :global(.skill-page-button) {
+    min-width: 32px;
+    height: 32px;
+    padding: 0 8px;
     border: 1px solid var(--border);
-    border-radius: 4px;
+    border-radius: var(--radius-sm);
     background: transparent;
     color: var(--text-muted);
     font-family: var(--font-mono);
-    font-size: 0.6875rem;
-    line-height: 1.5;
+    font-size: 0.75rem;
+    line-height: 1;
     transition:
       color var(--dur) var(--ease),
       border-color var(--dur) var(--ease),
       background-color var(--dur) var(--ease);
   }
 
-  .skill-page-button:hover:not(:disabled) {
+  :global(.skill-page-button:hover:not(:disabled)) {
     color: var(--text);
     border-color: var(--border-strong);
   }
 
-  .skill-page-button[aria-current="page"] {
+  :global(.skill-page-button[aria-current="page"]) {
     color: var(--text);
-    border-color: var(--text-muted);
+    border-color: var(--border-strong);
     background: var(--surface-2);
   }
 
-  .skill-page-button:disabled {
+  :global(.skill-page-button:disabled) {
     cursor: not-allowed;
     opacity: 0.4;
   }
@@ -239,7 +243,7 @@ const initialPageCount = Math.max(1, Math.ceil(skills.length / pageSize));
   .skills-pagination {
     display: flex;
     justify-content: center;
-    gap: 6px;
+    gap: 4px;
     padding: 20px 0 0;
   }
 
