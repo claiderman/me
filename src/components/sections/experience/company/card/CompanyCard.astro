@@ -18,14 +18,13 @@ const {
 } = Astro.props;
 ---
 
-<div class="company-card" data-company={company}>
+<button type="button" class="company-card" data-company={company}>
   <div class="company-card-content">
     <div class="company-header">
       <h3>{company}</h3>
       <CompactYearBadge
         startYear={startYear}
         endYear={endYear}
-        showIcon={true}
         presentLabel={presentLabel}
       />
     </div>
@@ -34,4 +33,4 @@ const {
       <span>{viewLabel}</span>
     </div>
   </div>
-</div>
+</button>

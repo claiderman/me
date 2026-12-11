@@ -1,22 +1,19 @@
-/* Estilos globales para el componente de modal */
+/* Modal: graphite surface, hairline edges, no blur, no lift. */
 
 .modal {
   display: none;
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.4);
+  inset: 0;
   z-index: 1000;
   justify-content: center;
   align-items: center;
-  backdrop-filter: blur(3px);
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.55);
 }
 
 .modal.active {
   display: flex;
-  animation: fadeIn 0.25s ease;
+  animation: fadeIn 160ms var(--ease);
 }
 
 @keyframes fadeIn {
@@ -28,297 +25,252 @@
   }
 }
 
-/* Animaciones para cambio entre modales */
+/* Cambio entre modales: solo opacidad. */
 .modal-body.fade-out {
   opacity: 0;
-  transform: translateY(10px);
-  transition:
-    opacity 0.25s ease,
-    transform 0.25s ease;
+  transition: opacity 120ms var(--ease);
 }
 
 .modal-body.fade-in {
   opacity: 1;
-  transform: translateY(0);
-  transition:
-    opacity 0.25s ease,
-    transform 0.25s ease;
+  transition: opacity 120ms var(--ease);
 }
 
 .modal-content {
-  background: var(--background, #ffffff);
-  border-radius: 12px;
-  width: 90%;
-  max-width: 1000px;
-  max-height: 90vh;
-  overflow-y: auto;
-  position: relative;
-  padding: 0;
-  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
   display: flex;
   flex-direction: column;
-  border: 1px solid var(--border, #e5e5e5);
+  width: 100%;
+  max-width: 920px;
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  padding: 0;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: none;
 }
 
 .modal-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 1.5rem 1.75rem 1rem;
-  border-bottom: none;
-  background: var(--background, #ffffff);
   position: sticky;
   top: 0;
   z-index: 5;
-  box-shadow: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 24px 14px;
+  background: var(--surface);
 }
 
 .left-controls,
 .right-controls {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 4px;
 }
 
 .left-controls {
-  width: 2rem;
-}
-
-.right-controls {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
+  width: 36px;
 }
 
 .modal-header h2 {
-  margin: 0;
-  color: var(--text-color);
-  font-size: 1.5rem;
-  font-weight: 600;
-  text-align: center;
   flex-grow: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
+  margin: 0;
+  color: var(--text);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
 }
 
-.separator {
+/* Hairline en lugar de una barra de color. */
+.separator,
+.sticky-separator {
   height: 1px;
-  background: var(--primary, #800020);
-  opacity: 0.4;
-  margin: 0 2rem 1.25rem;
-  position: relative;
-  z-index: 1;
+  margin: 0 24px;
+  background: var(--border);
+  border: 0;
 }
 
 .sticky-separator {
   position: sticky;
-  top: 72px;
-  background: var(--primary, #800020);
-  margin-bottom: 0;
-  box-shadow: 0 2px 10px -8px rgba(0, 0, 0, 0.15);
+  top: 64px;
   z-index: 4;
+  margin-bottom: 0;
 }
 
 .close-modal,
 .nav-arrow {
-  background: none;
-  border: none;
-  cursor: pointer;
-  width: 2rem;
-  height: 2rem;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 50%;
-  transition: all 0.2s ease;
-  color: var(--text-color);
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  color: var(--text-muted);
+  background: none;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  transition:
+    color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease),
+    background-color var(--dur) var(--ease);
 }
 
-.close-modal:hover {
-  background: var(--bg-secondary);
-  transform: rotate(90deg);
+.close-modal:hover,
+.nav-arrow:hover,
+.close-modal:focus-visible,
+.nav-arrow:focus-visible {
+  color: var(--text);
+  background: var(--surface-2);
+  border-color: var(--border);
 }
 
-.nav-arrow:hover {
-  background: var(--bg-secondary);
-  transform: translateX(0) scale(1.1);
-}
-
-.prev-modal:hover {
-  transform: translateX(-2px);
-}
-
-.next-modal:hover {
-  transform: translateX(2px);
-}
-
-/* Using a more generic selector to ensure it works with Astro's component system */
 .close-modal svg,
 .nav-arrow svg {
-  width: 1.25rem;
-  height: 1.25rem;
+  width: 16px;
+  height: 16px;
 }
 
 .modal-subtitle {
-  color: var(--text-secondary);
-  font-size: 0.9rem;
-  display: inline-block;
-  background: var(--bg-secondary);
-  padding: 0.4rem 0.8rem;
-  border-radius: 2rem;
-  font-weight: 500;
-  margin: 0 2rem 1.5rem;
+  margin: 4px 24px 0;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.5;
 }
 
 .modal-body {
-  color: var(--text-color);
-  padding: 0 2rem 1.5rem;
-  overflow-y: visible;
   flex: 1;
-  position: relative;
-  z-index: 0;
-  margin-top: 1.25rem;
-  background: var(--background, #ffffff);
+  padding: 20px 24px 24px;
+  color: var(--text);
+  background: var(--surface);
 }
 
 .modal-footer {
   display: flex;
   justify-content: center;
-  padding: 1.5rem 2rem 2rem;
-  background: var(--background, #ffffff);
+  padding: 16px 24px 20px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
 }
 
 .close-modal-button {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.5rem 1.25rem;
-  background: var(--primary, #800020);
-  color: var(--text-on-dark);
-  border: none;
-  border-radius: 2rem;
-  font-size: 0.9rem;
+  gap: 8px;
+  padding: 8px 16px;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  border: 0;
+  border-radius: var(--radius-sm);
+  font-size: 0.8125rem;
   font-weight: 500;
-  cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background-color var(--dur) var(--ease);
 }
 
 .close-modal-button:hover {
-  background: var(--primary-dark, #600018);
-  transform: translateY(-2px);
-}
-
-/* Estilos para modo oscuro que cambian el fondo del modal */
-:root.dark .modal-content,
-:root.dark .modal-header,
-:root.dark .modal-body,
-:root.dark .modal-footer {
-  background: var(--background, #1a1a1a);
-  border-color: var(--border, #333333);
+  background: var(--primary-dark);
 }
 
 .company-link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: var(--text-secondary, #666);
-  font-size: 0.8rem;
-  width: 1.75rem;
-  height: 1.75rem;
-  border-radius: 50%;
-  transition: all 0.2s ease;
-  margin-left: 0.5rem;
+  width: 28px;
+  height: 28px;
+  margin-left: 8px;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  border-radius: var(--radius-sm);
+  transition:
+    color var(--dur) var(--ease),
+    background-color var(--dur) var(--ease);
 }
 
 .company-link:hover {
-  color: var(--primary, #8b0000);
-  background-color: rgba(139, 0, 0, 0.05);
-  transform: translateY(-2px);
+  color: var(--text);
+  background: var(--surface-2);
 }
 
-@media (max-width: 768px) {
-  .modal-content {
-    width: 95%;
-  }
-
-  .modal-header {
-    padding: 1.25rem 1.5rem 0.75rem;
-  }
-
-  .modal-header h2 {
-    font-size: 1.35rem;
-  }
-
-  .separator {
-    margin: 0 1.5rem 1rem;
-  }
-
-  .sticky-separator {
-    top: 62px;
-    margin-bottom: 0;
-  }
-
-  .modal-subtitle {
-    margin: 0 1.5rem 1.25rem;
-  }
-
-  .modal-body {
-    padding: 0 1.5rem 1.5rem;
-    margin-top: 1rem;
-  }
-
-  .modal-footer {
-    padding: 1.25rem 1.5rem 1.5rem;
-  }
-}
-
-/* Estilos para botón de volver arriba */
+/* Volver arriba dentro del modal */
 .scroll-to-top-btn {
   position: fixed;
   bottom: 80px;
-  right: calc(5% + 20px);
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background-color: var(--primary, #8b0000);
-  color: var(--text-on-dark);
+  right: 24px;
+  z-index: 10;
   display: flex;
   align-items: center;
   justify-content: center;
-  cursor: pointer;
+  width: 36px;
+  height: 36px;
+  background: var(--surface);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
   opacity: 0;
   visibility: hidden;
-  transition: all 0.3s ease;
-  border: none;
-  box-shadow: 0 2px 5px var(--shadow);
-  z-index: 10;
+  transition:
+    opacity var(--dur) var(--ease),
+    visibility var(--dur) var(--ease),
+    color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease);
 }
 
 .scroll-to-top-btn.visible {
-  opacity: 0.8;
+  opacity: 1;
   visibility: visible;
 }
 
 .scroll-to-top-btn:hover {
-  opacity: 1;
-  transform: translateY(-3px);
+  color: var(--text);
+  border-color: var(--border-strong);
 }
 
 .scroll-to-top-btn i {
-  font-size: 1rem;
+  font-size: 0.8125rem;
 }
 
 @media (max-width: 768px) {
-  .scroll-to-top-btn {
-    width: 35px;
-    height: 35px;
-    bottom: 70px;
-    right: calc(2.5% + 10px);
+  .modal {
+    padding: 12px;
   }
 
-  .scroll-to-top-btn i {
-    font-size: 0.875rem;
+  .modal-content {
+    max-height: calc(100vh - 24px);
+  }
+
+  .modal-header {
+    padding: 14px 16px 10px;
+  }
+
+  .modal-header h2 {
+    font-size: 1rem;
+  }
+
+  .separator,
+  .sticky-separator {
+    margin: 0 16px;
+  }
+
+  .sticky-separator {
+    top: 56px;
+  }
+
+  .modal-subtitle {
+    margin: 4px 16px 0;
+  }
+
+  .modal-body {
+    padding: 16px;
+  }
+
+  .modal-footer {
+    padding: 14px 16px 16px;
+  }
+
+  .scroll-to-top-btn {
+    bottom: 100px;
+    right: 16px;
   }
 }

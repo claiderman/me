@@ -1,5 +1,5 @@
 ---
-import { defaultLocale, type Locale } from "@i18n/config";
+import { defaultLocale, type Locale, localeNames } from "@i18n/config";
 import type { I18nTFunction } from "@types";
 
 interface Props {
@@ -10,48 +10,82 @@ interface Props {
 
 const { t, locale, name } = Astro.props;
 const effectiveLocale: Locale = locale || defaultLocale;
-const langCode = effectiveLocale.toUpperCase();
+const targetLocale: Locale = effectiveLocale === "es" ? "en" : "es";
+const targetCode = targetLocale.toUpperCase();
+
+const accents = ["#b22222", "#b45309", "#15803d", "#1d4ed8", "#7c3aed"];
 ---
 
 <div class="floating-buttons">
-  <div class="theme-switch-wrapper">
-    <label class="theme-switch" for="theme-toggle">
-      <input type="checkbox" id="theme-toggle" />
-      <div class="slider">
-        <i class="fas fa-sun"></i>
-        <i class="fas fa-moon"></i>
-      </div>
-    </label>
-  </div>
+  <button
+    class="ctrl"
+    id="theme-toggle"
+    type="button"
+    aria-label={t('common.theme')}
+    aria-pressed="false"
+  >
+    <i class="fas fa-sun ctrl-icon ctrl-icon-sun" aria-hidden="true"></i>
+    <i class="fas fa-moon ctrl-icon ctrl-icon-moon" aria-hidden="true"></i>
+  </button>
 
-  <div class="language-switcher-wrapper">
+  <button
+    class="ctrl"
+    id="language-switcher-btn"
+    type="button"
+    aria-label={`${t('common.language')}: ${localeNames[targetLocale]}`}
+    title={localeNames[targetLocale]}
+  >
+    <span class="lang-code">{targetCode}</span>
+  </button>
+
+  <div class="ctrl-group">
     <button
-      class="language-switcher-btn"
-      id="language-switcher-btn"
+      class="ctrl"
+      id="cv-download-btn"
+      type="button"
+      title={t('hero.downloadCV')}
+      aria-label={t('hero.downloadCV')}
+      aria-expanded="false"
+      aria-controls="cv-lang-panel"
+      data-name={name}
     >
-      <span class="lang-code">{langCode}</span>
+      <i class="fas fa-file-arrow-down" aria-hidden="true"></i>
     </button>
-  </div>
-
-  <div class="cv-download-wrapper">
-    <button class="cv-download-btn" id="cv-download-btn" title="Descargar CV" data-name={name}>
-      <i class="fas fa-file-download"></i>
-    </button>
-    <div class="cv-lang-panel" id="cv-lang-panel">
-      <div class="cv-lang-option" data-locale="es">Español</div>
-      <div class="cv-lang-option" data-locale="en">English</div>
+    <div class="panel cv-lang-panel" id="cv-lang-panel">
+      <button class="cv-lang-option" type="button" data-locale="es">Español</button>
+      <button class="cv-lang-option" type="button" data-locale="en">English</button>
     </div>
   </div>
 
-  <button class="color-picker-btn" id="color-picker-btn">
-    <i class="fas fa-palette"></i>
-  </button>
-  <div class="color-picker-panel" id="color-picker-panel">
-    <div class="color-option" data-color="#8B0000" style="background-color: #8B0000"></div>
-    <div class="color-option" data-color="#006400" style="background-color: #006400"></div>
-    <div class="color-option" data-color="#00008B" style="background-color: #00008B"></div>
-    <div class="color-option" data-color="#4B0082" style="background-color: #4B0082"></div>
-    <div class="color-option" data-color="#800080" style="background-color: #800080"></div>
+  <div class="ctrl-group">
+    <button
+      class="ctrl"
+      id="color-picker-btn"
+      type="button"
+      title={t('common.colorTheme')}
+      aria-label={t('common.colorTheme')}
+      aria-expanded="false"
+      aria-controls="color-picker-panel"
+    >
+      <i class="fas fa-palette" aria-hidden="true"></i>
+    </button>
+    <div
+      class="panel color-picker-panel"
+      id="color-picker-panel"
+      role="group"
+      aria-label={t('common.colorTheme')}
+    >
+      {accents.map((color, index) => (
+        <button
+          class="color-option"
+          type="button"
+          data-color={color}
+          style={`background-color: ${color}`}
+          aria-label={`${t('common.colorTheme')} ${index + 1}`}
+          aria-pressed="false"
+        />
+      ))}
+    </div>
   </div>
 </div>
 
@@ -61,359 +95,199 @@ const langCode = effectiveLocale.toUpperCase();
     right: 20px;
     top: 50%;
     transform: translateY(-50%);
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
     z-index: 100;
-  }
-
-  .theme-switch-wrapper {
-    display: flex;
-    align-items: center;
-  }
-
-  .theme-switch {
-    display: inline-block;
-    position: relative;
-    width: 40px;
-    height: 60px;
-  }
-
-  .theme-switch input {
-    opacity: 0;
-    width: 0;
-    height: 0;
-  }
-
-  .slider {
-    position: absolute;
-    cursor: pointer;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: var(--card-bg);
-    border: 1px solid var(--border);
-    border-radius: 20px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: space-between;
-    padding: 6px 0;
-    box-shadow: 0 2px 5px var(--shadow);
-    transition: all 0.3s ease;
-  }
-
-  .slider:before {
-    position: absolute;
-    content: "";
-    height: 16px;
-    width: 16px;
-    left: 11px;
-    top: 6px;
-    background-color: var(--primary);
-    transition: .3s;
-    border-radius: 50%;
-    z-index: 2;
-  }
-
-  input:checked + .slider:before {
-    transform: translateY(32px);
-  }
-
-  .slider i {
-    font-size: 0.8rem;
-    z-index: 1;
-  }
-
-  .slider i.fa-sun {
-    color: #f59e0b;
-  }
-
-  .slider i.fa-moon {
-    color: #64748b;
-  }
-
-  .language-switcher-wrapper {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .language-switcher-btn {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    border: 1px solid var(--border);
-    background: var(--card-bg);
-    color: #2563eb;
-    cursor: pointer;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
     gap: 2px;
-    box-shadow: 0 2px 5px var(--shadow);
-    transition: all 0.3s ease;
     padding: 4px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
   }
 
-  .language-switcher-btn:hover {
-    transform: scale(1.1);
-    border-color: var(--primary);
-  }
-
-  .lang-flag {
-    font-size: 1.2rem;
+  .ctrl {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 0.875rem;
     line-height: 1;
+    transition:
+      color var(--dur) var(--ease),
+      background-color var(--dur) var(--ease);
+  }
+
+  .ctrl:hover,
+  .ctrl:focus-visible,
+  .ctrl[aria-expanded="true"],
+  .ctrl[aria-pressed="true"] {
+    color: var(--text);
+    background: var(--surface-2);
+  }
+
+  .ctrl-group {
+    position: relative;
+    display: flex;
   }
 
   .lang-code {
-    font-size: 0.65rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    line-height: 1;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0;
   }
 
-  .cv-download-btn {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    border: 1px solid var(--border);
-    background: var(--card-bg);
-    color: #16a34a;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 2px 5px var(--shadow);
-    transition: all 0.3s ease;
-    font-size: 1.3rem;
+  .ctrl-icon {
+    grid-area: 1 / 1;
   }
 
-  .cv-download-btn:hover {
-    transform: scale(1.1);
-    border-color: var(--primary);
+  .ctrl-icon-moon {
+    display: none;
   }
 
-  .color-picker-btn {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    border: 1px solid var(--border);
-    background: var(--card-bg);
-    color: #d97706;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 2px 5px var(--shadow);
-    transition: all 0.3s ease;
-    font-size: 1.2rem;
+  :root.dark .ctrl-icon-sun {
+    display: none;
   }
 
-  .color-picker-btn:hover {
-    transform: scale(1.1);
-    border-color: var(--primary);
+  :root.dark .ctrl-icon-moon {
+    display: block;
   }
 
-  .color-picker-panel {
+  .panel {
     position: absolute;
-    right: 50px;
-    top: 5px;
-    background: var(--card-bg);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 10px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    box-shadow: 0 3px 8px var(--shadow);
-    opacity: 0;
-    pointer-events: none;
-    transform: translateX(10px);
-    transition: all 0.3s ease;
-    z-index: 1000;
-  }
-
-  .color-picker-panel.show {
-    opacity: 1;
-    pointer-events: auto;
-    transform: translateX(0);
-  }
-
-  .color-option {
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-    cursor: pointer;
-    transition: transform 0.2s;
-    border: 2px solid var(--border);
-  }
-
-  .color-option:hover {
-    transform: scale(1.15);
-  }
-
-  .color-option.selected {
-    border-color: white;
-    box-shadow: 0 0 0 2px var(--border);
-  }
-
-  @media (prefers-color-scheme: dark) {
-    .color-option.selected {
-      border-color: var(--card-bg);
-    }
-  }
-
-  .cv-download-wrapper {
-    position: relative;
-  }
-
-  .cv-lang-panel {
-    position: absolute;
-    right: calc(100% + 10px);
     top: 50%;
-    transform: translateY(-50%) translateX(-10px);
-    background: var(--card-bg);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 10px;
+    right: calc(100% + 10px);
     display: flex;
-    flex-direction: column;
-    gap: 6px;
-    box-shadow: 0 3px 8px var(--shadow);
+    padding: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: 0 18px 40px -28px var(--shadow);
     opacity: 0;
     pointer-events: none;
-    transition: all 0.3s ease;
+    transform: translateY(-50%) translateX(4px);
+    transition:
+      opacity var(--dur) var(--ease),
+      transform var(--dur) var(--ease);
     z-index: 1000;
-    min-width: 120px;
   }
 
-  .cv-lang-panel.show {
+  .panel.show {
     opacity: 1;
     pointer-events: auto;
     transform: translateY(-50%) translateX(0);
   }
 
+  .color-picker-panel {
+    gap: 6px;
+  }
+
+  .color-option {
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    border: 2px solid transparent;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.2);
+    transition: border-color var(--dur) var(--ease);
+  }
+
+  .color-option:hover {
+    border-color: var(--border-strong);
+  }
+
+  .color-option[aria-pressed="true"] {
+    border-color: var(--text);
+  }
+
+  .cv-lang-panel {
+    flex-direction: column;
+    gap: 2px;
+    min-width: 132px;
+  }
+
   .cv-lang-option {
-    padding: 8px 12px;
-    cursor: pointer;
-    border-radius: 4px;
-    color: var(--text);
-    font-size: 0.85rem;
-    transition: background 0.2s;
+    padding: 7px 10px;
+    border-radius: var(--radius-sm);
+    color: var(--text-secondary);
+    font-size: 0.8125rem;
+    text-align: left;
+    transition:
+      color var(--dur) var(--ease),
+      background-color var(--dur) var(--ease);
   }
 
-  .cv-lang-option:hover {
-    background: var(--bg-hover);
-  }
-
+  .cv-lang-option:hover,
   .cv-lang-option.selected {
-    background: var(--primary);
-    color: white;
+    color: var(--text);
+    background: var(--surface-2);
   }
 
-  @media (max-width: 768px) {
+  @media (max-width: 1239px) {
     .floating-buttons {
-      right: 0.75rem;
       top: auto;
-      bottom: calc(2rem + 80px + 44px);
-      transform: none;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    .theme-switch {
-      width: 36px;
-      height: 36px;
-    }
-
-    .slider {
+      right: 12px;
+      bottom: calc(76px + env(safe-area-inset-bottom));
       flex-direction: row;
-      padding: 0 6px;
+      gap: 0;
+      padding: 4px;
     }
 
-    .slider:before {
-      left: 5px;
-      top: 9px;
-      width: 16px;
-      height: 16px;
-    }
-
-    input:checked + .slider:before {
-      transform: translateX(14px);
-    }
-
-    .language-switcher-btn {
-      width: 36px;
-      height: 36px;
-    }
-
-    .lang-flag {
-      font-size: 1rem;
-    }
-
-    .lang-code {
-      font-size: 0.6rem;
-    }
-
-    .cv-download-btn {
-      width: 36px;
-      height: 36px;
-      font-size: 1.1rem;
-    }
-
-    .color-picker-btn {
-      width: 36px;
-      height: 36px;
-      font-size: 1rem;
-    }
-
-    .color-picker-panel {
-      right: calc(100% + 10px);
-      left: auto;
-      top: 0;
-      bottom: auto;
-      flex-direction: row;
-      gap: 8px;
+    .ctrl {
+      width: 34px;
+      height: 34px;
     }
 
     .color-option {
-      width: 25px;
-      height: 25px;
+      width: 22px;
+      height: 22px;
     }
-
-    .cv-lang-panel {
-      right: calc(100% + 10px);
-      left: auto;
-      top: 50%;
-      bottom: auto;
-      transform: translateY(-50%);
-    }
-  }
-
-  .hidden {
-    display: none !important;
   }
 </style>
 
 <script>
   import { navigate } from "astro:transitions/client";
 
+  const COLOR_OPTIONS = [
+    "#b22222",
+    "#b45309",
+    "#15803d",
+    "#1d4ed8",
+    "#7c3aed",
+  ];
+
+  function applyColor(color: string) {
+    const root = document.documentElement;
+    root.style.setProperty("--accent", color);
+    root.style.setProperty("--primary", color);
+    localStorage.setItem("primaryColor", color);
+  }
+
+  function getCurrentLocale() {
+    const basePath = "/me";
+    const segments = window.location.pathname
+      .replace(basePath, "")
+      .split("/")
+      .filter(Boolean);
+    if (["es", "en"].includes(segments[0])) return segments[0];
+    return localStorage.getItem("locale") || "es";
+  }
+
   function switchLanguage(newLang: string) {
-    const basePath = '/me';
-    const segments = window.location.pathname.replace(basePath, '').split('/').filter(Boolean);
-    if (['es', 'en'].includes(segments[0])) {
-      segments.shift();
-    }
-    const rest = segments.length > 0 ? '/' + segments.join('/') : '';
-    const url = basePath + '/' + newLang + rest + '/';
-    // Guarda la posición de scroll Y antes de navegar
-    const scrollY = window.scrollY;
-    sessionStorage.setItem('lang-scroll-y', String(scrollY));
-    // SPA swap con View Transitions; fallback a navegación clásica
+    const basePath = "/me";
+    const segments = window.location.pathname
+      .replace(basePath, "")
+      .split("/")
+      .filter(Boolean);
+    if (["es", "en"].includes(segments[0])) segments.shift();
+    const rest = segments.length > 0 ? `/${segments.join("/")}` : "";
+    const url = `${basePath}/${newLang}${rest}/`;
+    sessionStorage.setItem("lang-scroll-y", String(window.scrollY));
     try {
       navigate(url);
     } catch {
@@ -421,208 +295,198 @@ const langCode = effectiveLocale.toUpperCase();
     }
   }
 
-  // Id de la sección de <main> más cercana a la parte visible
-  function getCurrentSectionId() {
-    var sections = document.querySelectorAll('main section[id]');
-    var current = '';
-    var offset = 140;
-    for (var i = 0; i < sections.length; i++) {
-      if (sections[i].getBoundingClientRect().top <= offset) {
-        current = sections[i].id;
-      }
-    }
-    return current || (sections.length > 0 ? sections[0].id : '');
-  }
-
-  // Restaura scroll Y guardado tras cambio de idioma
   function restoreScrollAfterLanguageSwitch() {
-    var savedY = null;
+    let savedY: string | null = null;
     try {
-      savedY = sessionStorage.getItem('lang-scroll-y');
-      sessionStorage.removeItem('lang-scroll-y');
-    } catch (e) {}
+      savedY = sessionStorage.getItem("lang-scroll-y");
+      sessionStorage.removeItem("lang-scroll-y");
+    } catch {
+      // sessionStorage may be unavailable
+    }
     if (savedY === null) return;
-    var y = parseInt(savedY, 10);
-    if (!isNaN(y)) {
+    const y = Number.parseInt(savedY, 10);
+    if (!Number.isNaN(y)) {
       requestAnimationFrame(() => {
         setTimeout(() => window.scrollTo(0, y), 50);
       });
     }
   }
 
-  // Pre-carga el HTML del otro idioma (una vez) para que el cambio sea instantáneo
-  var prefetchedLocale = null;
-  function prefetchAlternateLocale(currentLocale) {
-    var target = currentLocale === 'es' ? 'en' : 'es';
+  let prefetchedLocale: string | null = null;
+  function prefetchAlternateLocale(currentLocale: string) {
+    const target = currentLocale === "es" ? "en" : "es";
     if (prefetchedLocale === target) return;
     prefetchedLocale = target;
     try {
-      var link = document.createElement('link');
-      link.rel = 'prefetch';
-      link.href = '/me/' + target + '/';
+      const link = document.createElement("link");
+      link.rel = "prefetch";
+      link.href = `/me/${target}/`;
       document.head.appendChild(link);
-    } catch (e) {}
-  }
-
-  function darkenColor(color, percent) {
-    const num = parseInt(color.replace('#', ''), 16);
-    const amt = Math.round(2.55 * percent);
-    const R = (num >> 16) - amt;
-    const G = (num >> 8 & 0x00FF) - amt;
-    const B = (num & 0x0000FF) - amt;
-    return '#' + (
-      0x1000000 +
-      (R < 0 ? 0 : R) * 0x10000 +
-      (G < 0 ? 0 : G) * 0x100 +
-      (B < 0 ? 0 : B)
-    ).toString(16).slice(1);
-  }
-
-  function applyColor(primaryColor) {
-    const root = document.documentElement;
-    root.style.setProperty('--primary', primaryColor);
-    root.style.setProperty('--border-color', primaryColor);
-    root.style.setProperty('--accent', primaryColor);
-    root.style.setProperty('--primary-dark', darkenColor(primaryColor, 20));
-    localStorage.setItem('primaryColor', primaryColor);
-  }
-
-  // Detectar locale actual de la URL
-  function getCurrentLocale() {
-    const basePath = '/me';
-    const segments = window.location.pathname.replace(basePath, '').split('/').filter(Boolean);
-    if (['es', 'en'].includes(segments[0])) {
-      return segments[0];
+    } catch {
+      // prefetch is best-effort
     }
-    // Si no hay locale en la URL, leer de localStorage o usar default
-    return localStorage.getItem('locale') || 'es';
   }
 
-  // Descargar CV según el locale actual
   function downloadCV(name: string, locale: string) {
-    const basePath = '/me';
-    // Los PDFs están en /locales/{es|en}/cv.pdf
-    const cvUrl = `${basePath}/locales/${locale}/cv.pdf`;
-    const link = document.createElement('a');
+    const cvUrl = `/me/locales/${locale}/cv.pdf`;
+    const link = document.createElement("a");
     link.href = cvUrl;
-    link.download = `cv-${name.toLowerCase().replace(/\s+/g, '-')}-${locale}.pdf`;
+    link.download = `cv-${name.toLowerCase().replace(/\s+/g, "-")}-${locale}.pdf`;
     document.body.appendChild(link);
     link.click();
-    document.body.removeChild(link);
+    link.remove();
+  }
+
+  function closePanel(buttonId: string, panelId: string) {
+    document.getElementById(panelId)?.classList.remove("show");
+    document.getElementById(buttonId)?.setAttribute("aria-expanded", "false");
+  }
+
+  function closeAllPanels() {
+    closePanel("cv-download-btn", "cv-lang-panel");
+    closePanel("color-picker-btn", "color-picker-panel");
+  }
+
+  function wirePanel(buttonId: string, panelId: string) {
+    const button = document.getElementById(buttonId);
+    const panel = document.getElementById(panelId);
+    if (!button || !panel) return;
+    button.addEventListener("click", () => {
+      const open = panel.classList.toggle("show");
+      button.setAttribute("aria-expanded", String(open));
+      if (open) {
+        const other =
+          panelId === "cv-lang-panel" ? "color-picker-panel" : "cv-lang-panel";
+        const otherButton =
+          panelId === "cv-lang-panel" ? "color-picker-btn" : "cv-download-btn";
+        closePanel(otherButton, other);
+      }
+    });
   }
 
   function initFloatingButtons() {
-    // Evita doble inicialización sobre el mismo DOM.
-    // El contenedor es nuevo en cada página/swap.
-    var container = document.querySelector('.floating-buttons');
-    if (!container || container.getAttribute('data-fb-init') === '1') return;
-    container.setAttribute('data-fb-init', '1');
+    const container = document.querySelector(".floating-buttons");
+    if (!container || container.getAttribute("data-fb-init") === "1") return;
+    container.setAttribute("data-fb-init", "1");
+
     const currentLocale = getCurrentLocale();
-    // Sincroniza la preferencia guardada con el locale real de la URL
-    localStorage.setItem('locale', currentLocale);
-
-    // Restaura scroll Y si venimos de un cambio de idioma
+    localStorage.setItem("locale", currentLocale);
     restoreScrollAfterLanguageSwitch();
-
-    // Pre-carga la ruta del otro idioma para un cambio instantáneo
     prefetchAlternateLocale(currentLocale);
 
-    // Restore theme from localStorage
-    const themeToggle = document.getElementById('theme-toggle');
-    if (themeToggle && themeToggle instanceof HTMLInputElement) {
-      const savedTheme = localStorage.getItem('theme');
-      const isDark = savedTheme === 'dark' || (!savedTheme && document.documentElement.classList.contains('dark'));
-      // Aplica el tema guardado de inmediato para que no se pierda al cambiar de idioma
-      const appliedTheme = isDark ? 'dark' : 'light';
-      document.documentElement.classList.remove('light', 'dark');
+    const themeToggle = document.getElementById("theme-toggle");
+    if (themeToggle) {
+      const savedTheme = localStorage.getItem("theme");
+      const isDark =
+        savedTheme === "dark" ||
+        (!savedTheme && document.documentElement.classList.contains("dark"));
+      const appliedTheme = isDark ? "dark" : "light";
+      document.documentElement.classList.remove("light", "dark");
       document.documentElement.classList.add(appliedTheme);
-      if (!savedTheme) localStorage.setItem('theme', appliedTheme);
-      themeToggle.checked = isDark;
-      themeToggle.addEventListener('change', () => {
-        const current = themeToggle.checked ? 'dark' : 'light';
-        document.documentElement.classList.remove('light', 'dark');
-        document.documentElement.classList.add(current);
-        localStorage.setItem('theme', current);
+      if (!savedTheme) localStorage.setItem("theme", appliedTheme);
+      themeToggle.setAttribute("aria-pressed", String(isDark));
+
+      themeToggle.addEventListener("click", () => {
+        const next = document.documentElement.classList.contains("dark")
+          ? "light"
+          : "dark";
+        document.documentElement.classList.remove("light", "dark");
+        document.documentElement.classList.add(next);
+        localStorage.setItem("theme", next);
+        themeToggle.setAttribute("aria-pressed", String(next === "dark"));
       });
     }
 
-    // Language switcher - toggle between es/en
-    const languageSwitcherBtn = document.getElementById('language-switcher-btn');
+    const languageSwitcherBtn = document.getElementById("language-switcher-btn");
     if (languageSwitcherBtn) {
-      languageSwitcherBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const newLang = currentLocale === 'es' ? 'en' : 'es';
-        localStorage.setItem('locale', newLang);
+      languageSwitcherBtn.addEventListener("click", () => {
+        const newLang = currentLocale === "es" ? "en" : "es";
+        localStorage.setItem("locale", newLang);
         switchLanguage(newLang);
       });
     }
 
-    // CV Download button - shows language selection panel
-    const cvDownloadBtn = document.getElementById('cv-download-btn');
-    const cvLangPanel = document.getElementById('cv-lang-panel');
-    if (cvDownloadBtn && cvLangPanel) {
-      cvDownloadBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        cvLangPanel.classList.toggle('show');
-      });
-
-      document.querySelectorAll('.cv-lang-option').forEach(option => {
-        option.addEventListener('click', () => {
-          document.querySelectorAll('.cv-lang-option').forEach(opt => opt.classList.remove('selected'));
-          option.classList.add('selected');
-          const locale = option.dataset.locale;
-          const name = cvDownloadBtn.dataset.name || 'cv';
-          downloadCV(name, locale);
-          cvLangPanel.classList.remove('show');
+    const cvDownloadBtn = document.getElementById("cv-download-btn");
+    if (cvDownloadBtn) {
+      wirePanel("cv-download-btn", "cv-lang-panel");
+      for (const option of document.querySelectorAll<HTMLElement>(".cv-lang-option")) {
+        option.addEventListener("click", () => {
+          for (const opt of document.querySelectorAll(".cv-lang-option")) {
+            opt.classList.remove("selected");
+          }
+          option.classList.add("selected");
+          downloadCV(
+            cvDownloadBtn.dataset.name || "cv",
+            option.dataset.locale || currentLocale,
+          );
+          closePanel("cv-download-btn", "cv-lang-panel");
         });
-      });
-
-      document.addEventListener('click', (event) => {
-        if (!cvDownloadBtn.contains(event.target) && !cvLangPanel.contains(event.target)) {
-          cvLangPanel.classList.remove('show');
-        }
-      });
+      }
     }
 
-    const colorPickerBtn = document.getElementById('color-picker-btn');
-    const colorPickerPanel = document.getElementById('color-picker-panel');
-    if (colorPickerBtn && colorPickerPanel) {
-      // Aplica el color guardado al cargar para que el panel se refleje inmediatamente
-      const savedColor = localStorage.getItem('primaryColor');
-      if (savedColor) {
-        applyColor(savedColor);
-        document.querySelectorAll('.color-option').forEach(opt => opt.classList.remove('selected'));
-        const matchedOption = document.querySelector(`.color-option[data-color="${savedColor}"]`);
-        if (matchedOption) matchedOption.classList.add('selected');
+    const colorPickerBtn = document.getElementById("color-picker-btn");
+    if (colorPickerBtn) {
+      wirePanel("color-picker-btn", "color-picker-panel");
+
+      const savedColor = localStorage.getItem("primaryColor");
+      if (savedColor && !COLOR_OPTIONS.includes(savedColor)) {
+        localStorage.removeItem("primaryColor");
       }
+      const activeColor = COLOR_OPTIONS.includes(savedColor ?? "")
+        ? (savedColor as string)
+        : COLOR_OPTIONS[0];
+      if (activeColor !== COLOR_OPTIONS[0]) applyColor(activeColor);
 
-      colorPickerBtn.addEventListener('click', () => {
-        colorPickerPanel.classList.toggle('show');
-      });
-
-      document.querySelectorAll('.color-option').forEach(option => {
-        option.addEventListener('click', () => {
-          document.querySelectorAll('.color-option').forEach(opt => opt.classList.remove('selected'));
-          option.classList.add('selected');
-          const newColor = option.dataset.color;
-          applyColor(newColor);
-          colorPickerPanel.classList.remove('show');
+      for (const option of document.querySelectorAll<HTMLElement>(".color-option")) {
+        option.setAttribute(
+          "aria-pressed",
+          String(option.dataset.color === activeColor),
+        );
+        option.addEventListener("click", () => {
+          const color = option.dataset.color;
+          if (!color) return;
+          applyColor(color);
+          for (const opt of document.querySelectorAll(".color-option")) {
+            opt.setAttribute(
+              "aria-pressed",
+              String(opt === option),
+            );
+          }
+          closePanel("color-picker-btn", "color-picker-panel");
         });
-      });
+      }
+    }
 
-      document.addEventListener('click', (event) => {
-        if (!colorPickerBtn.contains(event.target) && !colorPickerPanel.contains(event.target)) {
-          colorPickerPanel.classList.remove('show');
+    // Un solo listener global; los paneles se buscan en cada clic para que
+    // siga funcionando tras un cambio de página con View Transitions.
+    if (document.documentElement.dataset.fbOutside === undefined) {
+      document.documentElement.dataset.fbOutside = "1";
+      document.addEventListener("click", (event) => {
+        const target = event.target;
+        if (!(target instanceof Element)) return;
+        if (
+          !target.closest("#color-picker-btn") &&
+          !target.closest("#color-picker-panel")
+        ) {
+          closePanel("color-picker-btn", "color-picker-panel");
         }
+        if (
+          !target.closest("#cv-download-btn") &&
+          !target.closest("#cv-lang-panel")
+        ) {
+          closePanel("cv-download-btn", "cv-lang-panel");
+        }
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") closeAllPanels();
       });
     }
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initFloatingButtons);
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initFloatingButtons);
   } else {
     initFloatingButtons();
   }
-  // Re-inicializa tras navegaciones con View Transitions
-  document.addEventListener('astro:page-load', initFloatingButtons);
+  document.addEventListener("astro:page-load", initFloatingButtons);
 </script>

@@ -189,18 +189,15 @@ const SKILL_NAME_TO_ICON: Record<string, string> = {
 ---
 
 <Section>
-  <Accordion title={t('sections.skills')} icon="fas fa-tools">
-    <div class="skills-toolbar" aria-label={t('skills.skillsFilters', { ns: 'sections' })}>
-      <div class="skills-filter-group">
-        <span class="skills-filter-label">{t('skills.skillsCategories', { ns: 'sections' })}</span>
-        <div class="skills-category-filters" role="group" aria-label={t('skills.skillsCategories', { ns: 'sections' })}>
-          <button class="skill-filter is-active" type="button" data-category="all">{t('skills.skillsAll', { ns: 'sections' })}</button>
-          {
-            skills.map(({ name }) => (
-              <button class="skill-filter" type="button" data-category={name}>{name}</button>
-            ))
-          }
-        </div>
+  <Accordion title={t('sections.skills')}>
+    <div class="skills-toolbar">
+      <div class="skills-category-filters" role="group" aria-label={t('skills.skillsCategories', { ns: 'sections' })}>
+        <button class="skill-filter is-active" type="button" data-category="all">{t('skills.skillsAll', { ns: 'sections' })}</button>
+        {
+          skills.map(({ name }) => (
+            <button class="skill-filter" type="button" data-category={name}>{name}</button>
+          ))
+        }
       </div>
     </div>
 
@@ -215,7 +212,6 @@ const SKILL_NAME_TO_ICON: Record<string, string> = {
               name={name}
               iconHtml={iconHtml}
               keywords={keywords}
-              skillIcons={SKILLS_ICONS}
               hidden={index >= pageSize}
             />
           )
@@ -343,63 +339,61 @@ const SKILL_NAME_TO_ICON: Record<string, string> = {
 
 <style>
   @import '@card/styles/cards.css';
-  
+
   .skills-grid {
-    gap: 1rem;
-    padding: 1rem;
+    gap: 12px;
+    padding: 0;
   }
 
   .skills-toolbar {
-    display: grid;
-    gap: 1rem;
-    padding: 1rem 1rem 0;
-  }
-
-  .skills-filter-group {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.75rem;
-  }
-
-  .skills-filter-label {
-    color: var(--text);
-    font-weight: 600;
+    margin-bottom: 16px;
   }
 
   .skills-category-filters {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
+    gap: 6px;
   }
 
   .skill-filter,
   .skill-page-button {
+    padding: 3px 8px;
     border: 1px solid var(--border);
     border-radius: 4px;
-    padding: 0.45rem 0.7rem;
-    color: var(--text);
-    background: var(--card-bg);
-    transition: background-color 0.2s ease, color 0.2s ease;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    line-height: 1.5;
+    transition:
+      color var(--dur) var(--ease),
+      border-color var(--dur) var(--ease),
+      background-color var(--dur) var(--ease);
   }
 
   .skill-filter:hover,
+  .skill-page-button:hover:not(:disabled) {
+    color: var(--text);
+    border-color: var(--border-strong);
+  }
+
   .skill-filter.is-active,
   .skill-page-button[aria-current="page"] {
-    color: var(--text-on-dark);
-    background: var(--primary);
+    color: var(--text);
+    border-color: var(--text-muted);
+    background: var(--surface-2);
   }
 
   .skill-page-button:disabled {
     cursor: not-allowed;
-    opacity: 0.45;
+    opacity: 0.4;
   }
 
   .skills-pagination {
     display: flex;
     justify-content: center;
-    gap: 0.5rem;
-    padding: 0 1rem 1rem;
+    gap: 6px;
+    padding: 20px 0 0;
   }
 
   .skills-pagination:empty {

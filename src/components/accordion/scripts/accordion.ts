@@ -20,8 +20,11 @@ export function initAccordionsInContainer(container) {
   const accordionHeaders = container.querySelectorAll(".accordion-header");
 
   accordionHeaders.forEach((header) => {
-    const content = header.nextElementSibling as HTMLElement;
-    const _accordionContainer = header.closest(".accordion-container");
+    // El contenido puede vivir junto al botón (accordion-item) o dentro del
+    // contenedor cuando el botón está envuelto en un encabezado.
+    const wrapper = header.closest(".accordion-container");
+    const content = (wrapper?.querySelector(":scope > .accordion-content") ??
+      header.nextElementSibling) as HTMLElement | null;
 
     if (!content) return;
 
@@ -35,14 +38,9 @@ export function initAccordionsInContainer(container) {
       // Asegurarse de que el contenido tenga altura cero inicialmente
       if (content instanceof HTMLElement && !content.style.maxHeight) {
         content.style.maxHeight = "0px";
-        content.style.transition = "max-height 0.3s ease-out";
       }
     } else if (isExpanded) {
       content.style.maxHeight = "none";
-    }
-
-    if (content instanceof HTMLElement) {
-      content.style.transition = "max-height 0.3s ease-out";
     }
 
     // Remover listener anterior si existe

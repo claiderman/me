@@ -13,7 +13,7 @@ const cvData = await getCVData(locale);
 const { summary, personalMission } = cvData.basics;
 ---
 
-<Section title={`<i class='fas fa-id-card'></i> ${t('sections.about')}`}>
+<Section title={t('sections.about')}>
   <div class="about-content">
     <p class="summary">{summary}</p>
     {personalMission && (
@@ -24,27 +24,38 @@ const { summary, personalMission } = cvData.basics;
 
 <style>
   .about-content {
-    max-width: 800px;
-    margin: 0 auto;
-    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 64ch;
   }
 
   .about-content p {
-    text-align: left;
-    font-size: 0.95rem;
-    line-height: 1.7;
-    color: var(--text);
     margin: 0;
+    text-wrap: pretty;
+  }
+
+  .summary {
+    color: var(--text);
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  .mission {
+    padding-left: 16px;
+    border-left: 1px solid var(--border-strong);
+    color: var(--text-secondary);
+    font-size: 0.9375rem;
+    line-height: 1.7;
   }
 
   @media (max-width: 768px) {
-    .about-content {
-      padding: 0.5rem;
+    .summary {
+      font-size: 0.9375rem;
     }
 
-    .about-content p {
-      font-size: 0.9rem;
-      line-height: 1.6;
+    .mission {
+      font-size: 0.875rem;
     }
   }
 </style>

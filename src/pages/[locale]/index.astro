@@ -29,25 +29,13 @@ const cvData = await getCVData(locale as "es" | "en");
 const { name, label } = cvData.basics;
 
 const sections = [
-  { id: "inicio", title: t("navigation.home"), icon: "fas fa-home" },
-  { id: "sobre-mi", title: t("navigation.profile"), icon: "fas fa-id-card" },
-  {
-    id: "experiencia",
-    title: t("navigation.experience"),
-    icon: "fas fa-briefcase",
-  },
-  {
-    id: "testimonios",
-    title: t("sections.testimonials"),
-    icon: "fas fa-quote-left",
-  },
-  {
-    id: "educacion",
-    title: t("navigation.education"),
-    icon: "fas fa-graduation-cap",
-  },
-  { id: "idiomas", title: t("navigation.languages"), icon: "fas fa-language" },
-  { id: "habilidades", title: t("navigation.skills"), icon: "fas fa-tools" },
+  { id: "inicio", title: t("navigation.home") },
+  { id: "sobre-mi", title: t("navigation.profile") },
+  { id: "experiencia", title: t("navigation.experience") },
+  { id: "educacion", title: t("navigation.education") },
+  { id: "idiomas", title: t("navigation.languages") },
+  { id: "testimonios", title: t("sections.testimonials") },
+  { id: "habilidades", title: t("navigation.skills") },
 ];
 ---
 
@@ -83,38 +71,28 @@ const sections = [
 
 <style>
   main {
-    padding: 4rem 4rem 4rem 8rem;
-    margin: auto;
+    padding: 4rem 2rem 6rem;
+    margin: 0 auto;
     width: 100%;
   }
 
   section {
-    margin-bottom: 4rem;
-    scroll-margin-top: 2rem;
+    scroll-margin-top: 1.5rem;
   }
 
   @media (width <= 768px) {
     main {
-      padding: 5rem 1.5rem 1.5rem;
+      padding: 4.5rem 1.25rem 5.5rem;
     }
 
     section {
-      margin-bottom: 3rem;
       scroll-margin-top: 1rem;
-    }
-
-    main > section:last-child {
-      margin-bottom: 0;
     }
   }
 
   @media (width <= 480px) {
     main {
-      padding: 5rem 0.75rem 1rem;
-    }
-
-    section {
-      margin-bottom: 2.5rem;
+      padding: 4.5rem 1rem 5.5rem;
     }
   }
 </style>
