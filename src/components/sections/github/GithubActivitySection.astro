@@ -1,0 +1,129 @@
+---
+import Section from "@sections/Section.astro";
+import type { I18nTFunction } from "@types";
+import getCVData from "@utils/cv";
+import { getGithubActivity } from "@utils/github";
+import ContributionCalendar from "./ContributionCalendar.astro";
+import GithubStats from "./GithubStats.astro";
+import RecentActivity from "./RecentActivity.astro";
+
+interface Props {
+  t: I18nTFunction;
+  locale: "es" | "en";
+}
+
+const { t, locale } = Astro.props;
+
+const cvData = getCVData(locale);
+const githubProfile = cvData.basics.profiles.find(
+  (profile) => profile.network === "GitHub",
+);
+
+const activity = githubProfile
+  ? await getGithubActivity(githubProfile.username)
+  : null;
+
+const updatedLabel = activity
+  ? new Intl.DateTimeFormat(locale, {
+      dateStyle: "medium",
+      timeZone: "UTC",
+    }).format(new Date(activity.generatedAt))
+  : null;
+---
+
+{
+  activity && (
+    <Section title={t("sections.github")}>
+      <div class="github">
+        <div class="github-header">
+          <p class="github-subtitle">
+            {t("github.subtitle", { ns: "sections" })}
+          </p>
+          <a
+            class="github-profile"
+            href={activity.profileUrl}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <i class="fab fa-github" aria-hidden="true" />
+            {t("github.viewProfile", { ns: "sections" })}
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <ContributionCalendar
+          calendar={activity.calendar}
+          username={activity.username}
+          profileUrl={activity.profileUrl}
+          t={t}
+          locale={locale}
+        />
+
+        <GithubStats stats={activity.stats} t={t} locale={locale} />
+
+        <RecentActivity
+          items={activity.activity}
+          profileUrl={activity.profileUrl}
+          t={t}
+          locale={locale}
+        />
+
+        {updatedLabel && (
+          <p class="github-source">
+            {t("github.source", { ns: "sections", date: updatedLabel })}
+          </p>
+        )}
+      </div>
+    </Section>
+  )
+}
+
+<style>
+  .github {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .github-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 24px;
+  }
+
+  .github-subtitle {
+    max-width: 52ch;
+    color: var(--text-secondary);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+
+  .github-profile {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.5;
+    white-space: nowrap;
+  }
+
+  .github-source {
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    line-height: 1.5;
+  }
+
+  @media (max-width: 480px) {
+    .github {
+      gap: 20px;
+    }
+
+    .github-profile {
+      white-space: normal;
+    }
+  }
+</style>

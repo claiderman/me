@@ -51,6 +51,13 @@
   --border-strong: rgba(30, 42, 53, 0.28);
   --card-border: var(--border);
 
+  /* GitHub contribution grid (light) */
+  --contribution-0: #ebedf0;
+  --contribution-1: #9be9a8;
+  --contribution-2: #40c463;
+  --contribution-3: #30a14e;
+  --contribution-4: #216e39;
+
   /* One accent: signal red. Fills use --accent, text uses --accent-ink. */
   --accent: #b22222;
   --accent-ink: color-mix(in srgb, var(--accent) 75%, var(--text));
@@ -84,6 +91,13 @@
   --border: rgba(231, 234, 237, 0.12);
   --border-strong: rgba(231, 234, 237, 0.26);
   --card-border: var(--border);
+
+  /* GitHub contribution grid (dark) */
+  --contribution-0: #2d333b;
+  --contribution-1: #0e4429;
+  --contribution-2: #006d32;
+  --contribution-3: #26a641;
+  --contribution-4: #39d353;
 
   --accent-ink: color-mix(in srgb, var(--accent) 45%, var(--text));
   --accent-light: color-mix(in srgb, var(--accent) 26%, transparent);

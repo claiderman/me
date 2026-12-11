@@ -1,0 +1,243 @@
+---
+import type { I18nTFunction } from "@types";
+import type { GithubActivityItem, GithubActivityKind } from "@types/github";
+
+interface Props {
+  items: GithubActivityItem[];
+  profileUrl: string;
+  t: I18nTFunction;
+  locale: string;
+}
+
+const { items, profileUrl, t, locale } = Astro.props;
+
+const dateFormatter = new Intl.DateTimeFormat(locale, {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+  timeZone: "UTC",
+});
+
+const iconByKind: Record<GithubActivityKind, string> = {
+  push: "fa-code",
+  "pull-request": "fa-code-branch",
+  issue: "fa-exclamation-circle",
+  create: "fa-plus",
+};
+
+function actionLabel(item: GithubActivityItem): string {
+  const number = item.number ?? "";
+
+  switch (item.action) {
+    case "push":
+      return t("github.activity.push", {
+        ns: "sections",
+        count: item.commitCount,
+      });
+    case "pr-opened":
+      return t("github.activity.prOpened", { ns: "sections", number });
+    case "pr-closed":
+      return t("github.activity.prClosed", { ns: "sections", number });
+    case "pr-merged":
+      return t("github.activity.prMerged", { ns: "sections", number });
+    case "issue-opened":
+      return t("github.activity.issueOpened", { ns: "sections", number });
+    case "issue-closed":
+      return t("github.activity.issueClosed", { ns: "sections", number });
+    case "issue-reopened":
+      return t("github.activity.issueReopened", { ns: "sections", number });
+    case "branch-created":
+      return t("github.activity.branchCreated", {
+        ns: "sections",
+        ref: item.branch ?? "",
+      });
+    case "tag-created":
+      return t("github.activity.tagCreated", {
+        ns: "sections",
+        ref: item.branch ?? "",
+      });
+    case "repository-created":
+      return t("github.activity.repositoryCreated", { ns: "sections" });
+  }
+}
+---
+
+<section
+  class="activity"
+  aria-labelledby="github-activity-heading"
+>
+  <h3 id="github-activity-heading" class="activity-heading">
+    {t("github.activity.title", { ns: "sections" })}
+  </h3>
+
+  {
+    items.length > 0 ? (
+      <ol
+        class="activity-list"
+        aria-label={t("github.activity.aria", { ns: "sections" })}
+      >
+        {items.map((item) => (
+          <li class="activity-item">
+            <span class="activity-icon" aria-hidden="true">
+              <i class={`fas ${iconByKind[item.kind]}`} />
+            </span>
+
+            <div class="activity-body">
+              <p class="activity-text">
+                <span>{actionLabel(item)}</span>{" "}
+                <a
+                  class="activity-repo"
+                  href={item.repoUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {item.repo}
+                </a>
+                {item.action === "push" && item.branch && (
+                  <span class="activity-ref">{item.branch}</span>
+                )}
+                {!item.isOwnRepo && (
+                  <span class="activity-badge">
+                    {t("github.activity.external", { ns: "sections" })}
+                  </span>
+                )}
+              </p>
+
+              {item.title && (
+                <a
+                  class="activity-title"
+                  href={item.url}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {item.title}
+                </a>
+              )}
+            </div>
+
+            <time class="activity-time" datetime={item.createdAt}>
+              {dateFormatter.format(new Date(item.createdAt))}
+            </time>
+          </li>
+        ))}
+      </ol>
+    ) : (
+      <p class="activity-empty">
+        {t("github.activity.empty", { ns: "sections" })}{" "}
+        <a href={profileUrl} target="_blank" rel="noreferrer">
+          {t("github.viewProfile", { ns: "sections" })}
+        </a>
+      </p>
+    )
+  }
+</section>
+
+<style>
+  .activity {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .activity-heading {
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  .activity-list {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .activity-item {
+    display: grid;
+    grid-template-columns: 20px minmax(0, 1fr) auto;
+    gap: 12px;
+    align-items: start;
+    padding: 12px 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .activity-icon {
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+  }
+
+  .activity-body {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+  }
+
+  .activity-text {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px;
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  .activity-repo {
+    color: var(--text);
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+
+  .activity-ref,
+  .activity-badge {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    line-height: 1.4;
+  }
+
+  .activity-ref {
+    color: var(--text-muted);
+  }
+
+  .activity-badge {
+    padding: 0 5px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--text-muted);
+  }
+
+  .activity-title {
+    color: var(--text-secondary);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  .activity-time {
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    line-height: 1.6;
+    white-space: nowrap;
+  }
+
+  .activity-empty {
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+  }
+
+  @media (max-width: 640px) {
+    .activity-item {
+      grid-template-columns: 20px minmax(0, 1fr);
+      gap: 4px 10px;
+    }
+
+    .activity-time {
+      grid-column: 2;
+    }
+  }
+</style>
