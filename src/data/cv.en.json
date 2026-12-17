@@ -31,6 +31,19 @@
   },
   "work": [
     {
+      "name": "Freelance",
+      "position": "Frontend Developer",
+      "url": "",
+      "startDate": "2026-11-01",
+      "endDate": null,
+      "summary": "Independent development of landing pages for local businesses in Medellín, covering the frontend and the production deployment. Direct work with the client to define the structure, content and conversion goals of each site.",
+      "highlights": [
+        "Built landing pages with Astro and Tailwind CSS for clients such as Chatarrería El Rodante and El Café de la Ma",
+        "Implemented product catalogs, galleries, frequently asked questions and WhatsApp contact and quote flows",
+        "Configured local SEO, web analytics (Google Analytics 4 and Google Tag Manager) and deployment with custom domains on Vercel"
+      ]
+    },
+    {
       "name": "Polygonus",
       "position": "Backend Developer",
       "url": "https://www.polygon.us/",
@@ -321,6 +334,42 @@
     }
   ],
   "projects": [
+    {
+      "name": "Chatarrería El Rodante — Landing page",
+      "client": "Chatarrería El Rodante",
+      "company": "Freelance",
+      "startYear": "2026",
+      "endYear": "2026",
+      "description": "Landing page for a scrap metal business in Medellín: catalog of the metals they buy, gallery, Google Maps reviews, frequently asked questions and a WhatsApp quote flow. Responsive frontend focused on local SEO, accessibility and performance, deployed on Vercel with a custom domain.",
+      "highlights": [
+        "Astro",
+        "Tailwind CSS",
+        "Local SEO",
+        "WhatsApp",
+        "Google Analytics 4",
+        "Vercel"
+      ],
+      "url": "https://chatarreriaelrodante.com/",
+      "icon": "recycle"
+    },
+    {
+      "name": "El Café de la Ma — Landing page",
+      "client": "El Café de la Ma",
+      "company": "Freelance",
+      "startYear": "2026",
+      "endYear": "2026",
+      "description": "Landing page for a mobile street food and coffee stand in Medellín: featured menu, gallery, location, opening hours and direct WhatsApp contact. Responsive frontend built with Astro and Tailwind CSS, published on Vercel with a custom domain.",
+      "highlights": [
+        "Astro",
+        "Tailwind CSS",
+        "Local SEO",
+        "WhatsApp",
+        "Google Tag Manager",
+        "Vercel"
+      ],
+      "url": "https://elcafedelama.com/",
+      "icon": "mug-hot"
+    },
     {
       "name": "Educational Platform",
       "client": "Academy",

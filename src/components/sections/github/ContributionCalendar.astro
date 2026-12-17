@@ -1,0 +1,358 @@
+---
+import type { I18nTFunction } from "@types";
+import type { ContributionCalendar, ContributionDay } from "@types/github";
+import { groupContributionWeeks } from "@utils/github";
+
+interface Props {
+  calendar: ContributionCalendar | null;
+  username: string;
+  profileUrl: string;
+  t: I18nTFunction;
+  locale: string;
+}
+
+const { calendar, username, profileUrl, t, locale } = Astro.props;
+
+const dateFormatter = new Intl.DateTimeFormat(locale, {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+  timeZone: "UTC",
+});
+const monthFormatter = new Intl.DateTimeFormat(locale, {
+  month: "short",
+  timeZone: "UTC",
+});
+const weekdayFormatter = new Intl.DateTimeFormat(locale, {
+  weekday: "short",
+  timeZone: "UTC",
+});
+const numberFormatter = new Intl.NumberFormat(locale);
+
+// The grid starts on Sunday, so the reference week does too.
+const weekdayLabels = [
+  "2024-01-07",
+  "2024-01-08",
+  "2024-01-09",
+  "2024-01-10",
+  "2024-01-11",
+  "2024-01-12",
+  "2024-01-13",
+].map((date) => weekdayFormatter.format(parseDateKey(date)));
+
+const weeks = calendar ? groupContributionWeeks(calendar.days) : [];
+const months: Array<{ label: string; weekIndex: number }> = [];
+
+if (calendar) {
+  let previousMonth = "";
+
+  weeks.forEach((week, weekIndex) => {
+    const firstDay = week.days.find(
+      (day): day is ContributionDay => day !== null,
+    );
+    if (!firstDay) return;
+
+    const monthKey = firstDay.date.slice(0, 7);
+    if (monthKey === previousMonth) return;
+
+    previousMonth = monthKey;
+    months.push({
+      label: monthFormatter.format(parseDateKey(firstDay.date)),
+      weekIndex,
+    });
+  });
+}
+
+const firstDate = calendar?.days[0]?.date;
+const lastDate = calendar?.days.at(-1)?.date;
+const rangeStart = firstDate
+  ? dateFormatter.format(parseDateKey(firstDate))
+  : "";
+const rangeEnd = lastDate ? dateFormatter.format(parseDateKey(lastDate)) : "";
+
+const summary = calendar
+  ? calendar.total !== null
+    ? t("github.calendar.summary", {
+        ns: "sections",
+        total: numberFormatter.format(calendar.total),
+        from: rangeStart,
+        to: rangeEnd,
+      })
+    : t("github.calendar.summaryNoTotal", {
+        ns: "sections",
+        from: rangeStart,
+        to: rangeEnd,
+      })
+  : "";
+
+function parseDateKey(date: string): Date {
+  return new Date(`${date}T00:00:00Z`);
+}
+
+function dayTitle(day: ContributionDay): string {
+  const formattedDate = dateFormatter.format(parseDateKey(day.date));
+
+  if (day.count === null) {
+    return day.level === 0
+      ? t("github.calendar.dayEmpty", {
+          ns: "sections",
+          date: formattedDate,
+        })
+      : t("github.calendar.dayActivity", {
+          ns: "sections",
+          date: formattedDate,
+        });
+  }
+
+  return day.count === 0
+    ? t("github.calendar.dayEmpty", { ns: "sections", date: formattedDate })
+    : t("github.calendar.dayCount", {
+        ns: "sections",
+        count: day.count,
+        date: formattedDate,
+      });
+}
+---
+
+{
+  calendar ? (
+    <div class="calendar">
+      <div
+        class="calendar-scroll"
+        tabindex="0"
+        role="region"
+        aria-label={t("github.calendar.aria", { ns: "sections" })}
+      >
+        <div class="calendar-plot">
+          <div class="weekdays" aria-hidden="true">
+            {weekdayLabels.map((label, index) => (
+              <span class="weekday" style={`grid-row: ${index + 1}`}>
+                {index % 2 === 1 ? label : ""}
+              </span>
+            ))}
+          </div>
+
+          <div class="weeks-area">
+            <div class="months" style={`--weeks: ${weeks.length}`} aria-hidden="true">
+              {months.map((month) => (
+                <span style={`grid-column: ${month.weekIndex + 1}`}>
+                  {month.label}
+                </span>
+              ))}
+            </div>
+
+            <div
+              class="grid"
+              role="img"
+              aria-label={summary}
+              style={`--weeks: ${weeks.length}`}
+            >
+              {weeks.flatMap((week) =>
+                week.days.map((day) =>
+                  day ? (
+                    <span
+                      class={`cell level-${day.level}`}
+                      title={dayTitle(day)}
+                    />
+                  ) : (
+                    <span class="cell is-outside" aria-hidden="true" />
+                  )
+                )
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="legend" aria-hidden="true">
+        <span class="legend-label">{t("github.calendar.less", { ns: "sections" })}</span>
+        <span class="cell level-0" />
+        <span class="cell level-1" />
+        <span class="cell level-2" />
+        <span class="cell level-3" />
+        <span class="cell level-4" />
+        <span class="legend-label">{t("github.calendar.more", { ns: "sections" })}</span>
+      </div>
+    </div>
+  ) : (
+    <div class="calendar-error">
+      <p>{t("github.calendar.unavailable", { ns: "sections" })}</p>
+      <img
+        src={`https://contribkit.app/user/${encodeURIComponent(username)}.svg`}
+        width="688"
+        height="126"
+        loading="lazy"
+        decoding="async"
+        alt={t("github.calendar.fallbackAlt", { ns: "sections", username })}
+      />
+      <a href={profileUrl} target="_blank" rel="noreferrer">
+        {t("github.calendar.viewProfile", { ns: "sections" })}
+      </a>
+    </div>
+  )
+}
+
+<style>
+  .calendar {
+    --cell: 10px;
+    --cell-gap: 2px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .calendar-scroll {
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: thin;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .calendar-plot {
+    display: flex;
+    width: max-content;
+    gap: 8px;
+  }
+
+  .weekdays {
+    display: grid;
+    grid-template-rows: repeat(7, var(--cell));
+    row-gap: var(--cell-gap);
+    height: max-content;
+    margin-top: 20px;
+  }
+
+  .weekday {
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    line-height: var(--cell);
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .weeks-area {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .months {
+    display: grid;
+    grid-template-columns: repeat(var(--weeks), var(--cell));
+    column-gap: var(--cell-gap);
+    height: 14px;
+  }
+
+  .months span {
+    grid-row: 1;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-rows: repeat(7, var(--cell));
+    grid-auto-flow: column;
+    grid-auto-columns: var(--cell);
+    gap: var(--cell-gap);
+  }
+
+  .cell {
+    width: var(--cell);
+    height: var(--cell);
+    border-radius: 2px;
+    background: var(--contribution-0);
+    transition: outline-color var(--dur) var(--ease);
+  }
+
+  .level-0 {
+    background: var(--contribution-0);
+  }
+
+  .level-1 {
+    background: var(--contribution-1);
+  }
+
+  .level-2 {
+    background: var(--contribution-2);
+  }
+
+  .level-3 {
+    background: var(--contribution-3);
+  }
+
+  .level-4 {
+    background: var(--contribution-4);
+  }
+
+  .is-outside {
+    background: transparent;
+  }
+
+  .grid .cell:not(.is-outside):hover {
+    outline: 1px solid var(--border-strong);
+    outline-offset: 1px;
+  }
+
+  .legend {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 3px;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    line-height: 1;
+  }
+
+  .legend .cell {
+    flex: none;
+    width: 10px;
+    height: 10px;
+  }
+
+  .legend-label {
+    margin: 0 4px;
+  }
+
+  .calendar-error {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 16px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .calendar-error p {
+    color: var(--text-secondary);
+    font-size: 0.9375rem;
+  }
+
+  .calendar-error img {
+    width: 100%;
+    height: auto;
+    max-width: 688px;
+  }
+
+  .calendar-error a {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+  }
+
+  @media (max-width: 480px) {
+    .calendar {
+      --cell: 9px;
+    }
+
+    .legend {
+      justify-content: flex-start;
+    }
+  }
+</style>

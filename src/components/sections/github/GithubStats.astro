@@ -1,0 +1,135 @@
+---
+import type { I18nTFunction } from "@types";
+import type { GithubStats } from "@types/github";
+
+interface Props {
+  stats: GithubStats;
+  t: I18nTFunction;
+  locale: string;
+}
+
+const { stats, t, locale } = Astro.props;
+
+const numberFormatter = new Intl.NumberFormat(locale);
+
+interface StatItem {
+  label: string;
+  value: string;
+  hint?: string;
+}
+
+const items: StatItem[] = [];
+
+function pushStat(value: number | null, label: string, hint?: string): void {
+  if (value === null) return;
+  items.push({ label, value: numberFormatter.format(value), hint });
+}
+
+pushStat(
+  stats.contributions,
+  t("github.stats.contributions", { ns: "sections" }),
+  t("github.stats.contributionsHint", { ns: "sections" }),
+);
+pushStat(stats.publicRepos, t("github.stats.repositories", { ns: "sections" }));
+pushStat(
+  stats.commits,
+  t("github.stats.commits", { ns: "sections" }),
+  t("github.stats.commitsHint", { ns: "sections" }),
+);
+pushStat(
+  stats.pullRequests,
+  t("github.stats.pullRequests", { ns: "sections" }),
+);
+pushStat(stats.issues, t("github.stats.issues", { ns: "sections" }));
+pushStat(
+  stats.longestStreak,
+  t("github.stats.longestStreak", { ns: "sections" }),
+  stats.currentStreak !== null
+    ? t("github.stats.currentStreak", {
+        ns: "sections",
+        count: stats.currentStreak,
+      })
+    : undefined,
+);
+---
+
+{
+  items.length > 0 ? (
+    <dl
+      class="stats"
+      aria-label={t("github.stats.aria", { ns: "sections" })}
+    >
+      {items.map((item) => (
+        <div class="stat">
+          <dt>{item.label}</dt>
+          <dd>{item.value}</dd>
+          {item.hint && <span class="stat-hint">{item.hint}</span>}
+        </div>
+      ))}
+    </dl>
+  ) : (
+    <p class="stats-error">
+      {t("github.stats.unavailable", { ns: "sections" })}
+    </p>
+  )
+}
+
+<style>
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 24px;
+    margin: 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    padding: 14px 0 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  dt {
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    line-height: 1.4;
+  }
+
+  dd {
+    margin: 0;
+    color: var(--text);
+    font-size: 1.375rem;
+    font-weight: 600;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stat-hint {
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    line-height: 1.4;
+  }
+
+  .stats-error {
+    padding: 14px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    color: var(--text-secondary);
+    font-size: 0.9375rem;
+  }
+
+  @media (max-width: 640px) {
+    .stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 20px;
+    }
+
+    dd {
+      font-size: 1.25rem;
+    }
+  }
+</style>

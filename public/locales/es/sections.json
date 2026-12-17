@@ -75,5 +75,55 @@
     "title": "Intereses",
     "subtitle": "Áreas que me apasionan y en las que sigo aprendiendo",
     "noInterests": "No hay intereses registrados"
+  },
+  "github": {
+    "subtitle": "Contribuciones, estadísticas y actividad reciente de mi cuenta pública.",
+    "viewProfile": "Ver perfil en GitHub",
+    "source": "Datos públicos de GitHub y ContribKit · Actualizado el {{date}}",
+    "calendar": {
+      "aria": "Calendario de contribuciones de GitHub de los últimos 12 meses",
+      "less": "Menos",
+      "more": "Más",
+      "summary": "{{total}} contribuciones entre {{from}} y {{to}}",
+      "summaryNoTotal": "Actividad de contribuciones entre {{from}} y {{to}}",
+      "dayCount_one": "{{count}} contribución el {{date}}",
+      "dayCount_other": "{{count}} contribuciones el {{date}}",
+      "dayEmpty": "Sin contribuciones el {{date}}",
+      "dayActivity": "Actividad el {{date}}",
+      "unavailable": "No se pudo cargar el calendario de contribuciones en este momento.",
+      "fallbackAlt": "Calendario de contribuciones de GitHub de {{username}}",
+      "viewProfile": "Ver contribuciones en GitHub"
+    },
+    "stats": {
+      "aria": "Estadísticas públicas de GitHub",
+      "contributions": "Contribuciones",
+      "contributionsHint": "Últimos 12 meses",
+      "repositories": "Repositorios públicos",
+      "commits": "Commits",
+      "commitsHint": "Índice público",
+      "pullRequests": "Pull requests",
+      "issues": "Issues",
+      "longestStreak": "Racha más larga",
+      "currentStreak_one": "Actual: {{count}} día",
+      "currentStreak_other": "Actual: {{count}} días",
+      "unavailable": "Las estadísticas de GitHub no están disponibles en este momento."
+    },
+    "activity": {
+      "title": "Actividad reciente",
+      "aria": "Actividad pública reciente en GitHub",
+      "empty": "No hay actividad pública reciente para mostrar.",
+      "external": "Externo",
+      "push_one": "Publicó {{count}} commit en",
+      "push_other": "Publicó {{count}} commits en",
+      "prOpened": "Abrió el pull request #{{number}} en",
+      "prClosed": "Cerró el pull request #{{number}} en",
+      "prMerged": "Fusionó el pull request #{{number}} en",
+      "issueOpened": "Abrió el issue #{{number}} en",
+      "issueClosed": "Cerró el issue #{{number}} en",
+      "issueReopened": "Reabrió el issue #{{number}} en",
+      "branchCreated": "Creó la rama {{ref}} en",
+      "tagCreated": "Creó la etiqueta {{ref}} en",
+      "repositoryCreated": "Creó el repositorio"
+    }
   }
 }

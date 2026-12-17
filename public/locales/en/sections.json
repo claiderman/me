@@ -75,5 +75,55 @@
     "title": "Interests",
     "subtitle": "Areas I'm passionate about and keep learning",
     "noInterests": "No interests recorded"
+  },
+  "github": {
+    "subtitle": "Contributions, stats and recent activity from my public account.",
+    "viewProfile": "View GitHub profile",
+    "source": "Public data from GitHub and ContribKit · Updated {{date}}",
+    "calendar": {
+      "aria": "GitHub contribution calendar for the last 12 months",
+      "less": "Less",
+      "more": "More",
+      "summary": "{{total}} contributions between {{from}} and {{to}}",
+      "summaryNoTotal": "Contribution activity between {{from}} and {{to}}",
+      "dayCount_one": "{{count}} contribution on {{date}}",
+      "dayCount_other": "{{count}} contributions on {{date}}",
+      "dayEmpty": "No contributions on {{date}}",
+      "dayActivity": "Activity on {{date}}",
+      "unavailable": "The contribution calendar could not be loaded right now.",
+      "fallbackAlt": "GitHub contribution calendar for {{username}}",
+      "viewProfile": "View contributions on GitHub"
+    },
+    "stats": {
+      "aria": "Public GitHub statistics",
+      "contributions": "Contributions",
+      "contributionsHint": "Last 12 months",
+      "repositories": "Public repositories",
+      "commits": "Commits",
+      "commitsHint": "Public index",
+      "pullRequests": "Pull requests",
+      "issues": "Issues",
+      "longestStreak": "Longest streak",
+      "currentStreak_one": "Current: {{count}} day",
+      "currentStreak_other": "Current: {{count}} days",
+      "unavailable": "GitHub statistics are not available right now."
+    },
+    "activity": {
+      "title": "Recent activity",
+      "aria": "Recent public GitHub activity",
+      "empty": "No recent public activity to show.",
+      "external": "External",
+      "push_one": "Pushed {{count}} commit to",
+      "push_other": "Pushed {{count}} commits to",
+      "prOpened": "Opened pull request #{{number}} in",
+      "prClosed": "Closed pull request #{{number}} in",
+      "prMerged": "Merged pull request #{{number}} in",
+      "issueOpened": "Opened issue #{{number}} in",
+      "issueClosed": "Closed issue #{{number}} in",
+      "issueReopened": "Reopened issue #{{number}} in",
+      "branchCreated": "Created branch {{ref}} in",
+      "tagCreated": "Created tag {{ref}} in",
+      "repositoryCreated": "Created repository"
+    }
   }
 }

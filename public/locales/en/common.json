@@ -5,7 +5,8 @@
     "experience": "Experience",
     "education": "Education",
     "languages": "Languages",
-    "skills": "Skills"
+    "skills": "Skills",
+    "github": "GitHub"
   },
   "hero": {
     "contact": "Contact",
@@ -21,7 +22,8 @@
     "certificates": "Certifications",
     "projects": "Featured Projects",
     "testimonials": "Testimonials",
-    "interests": "Interests"
+    "interests": "Interests",
+    "github": "GitHub Activity"
   },
   "common": {
     "present": "Present",
